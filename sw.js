@@ -1,5 +1,5 @@
 // NMxHawk Journal service worker (only touches its own nmj-* caches, so it can share a domain with other apps): works offline, updates in the background.
-const VERSION = 'nmj-v2.6.1';
+const VERSION = 'nmj-v2.7.0';
 const PDF_LIB = 'https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js';
 const SHELL = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png', './icon-maskable-512.png', './apple-touch-icon.png'];
 
@@ -17,6 +17,11 @@ self.addEventListener('fetch', e => {
   if (req.mode === 'navigate') {
     e.respondWith(fetch(req).then(res => { const copy = res.clone(); caches.open(VERSION).then(c => c.put('./index.html', copy)); return res; })
       .catch(() => caches.match('./index.html')));
+    return;
+  }
+  // Calendar data: always try the network first so new events show up straight away.
+  if (url.origin === location.origin && url.pathname.endsWith('/calendar.json')) {
+    e.respondWith(fetch(req).then(res => { const copy = res.clone(); caches.open(VERSION).then(c => c.put(req, copy)); return res; }).catch(() => caches.match(req)));
     return;
   }
   // Fonts, the PDF engine and own files: serve from cache, refresh in the background.
