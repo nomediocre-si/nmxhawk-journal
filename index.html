@@ -2339,7 +2339,7 @@ setInterval(()=>{if(ui.market!=='desk'||document.visibilityState!=='visible')ret
 
 /* ======================= v3.0: XAU/USD live feed, strategy engine & simulator ======================= */
 /* v3.1: every session time is market time (London / New York, daylight saving handled), never the device clock */
-const SIG_DEF={on:true,sound:true,notify:false,spread:0.3,partial:true,maxDay:3,maxLoss:2,dayLossR:2,news:true,newsBefore:30,newsAfter:15,minScore:0,expiryBars:3,
+const SIG_DEF={on:true,sound:true,notify:false,spread:0.3,minStop:1.5,partial:true,maxDay:3,maxLoss:2,dayLossR:2,news:true,newsBefore:30,newsAfter:15,minScore:0,expiryBars:3,
   A:{on:true,start:7,end:10,buf:0.1,minR:3,maxR:45,slBuf:0.5,minRR:1.5},
   B:{on:false,start:7,end:11,buf:0.2,minR:3,maxR:40,maxAtr:6,tp1:1,tp2:2},
   C:{on:true,ema:21,trend:50,rsiReset:45,lookback:6,slMinAtr:0.6,slMaxAtr:2,tp1:1.5,tp2:3,start:7,end:19,cooldown:6},
@@ -2372,6 +2372,9 @@ const mH=(z,t)=>{const d=new Date(t+tzOff(z,t)*36e5);return d.getUTCHours()+d.ge
 /* forex trading day: rolls over at 17:00 New York, the same moment brokers roll over */
 const tday=t=>new Date(t+(tzOff('N',t)+7)*36e5).toISOString().slice(0,10);
 const tdow=t=>new Date(tday(t)+'T12:00:00Z').getUTCDay();
+/* gold is closed from 17:00 New York Friday to 18:00 New York Sunday: data vendors still send flat candles for that time, so drop them */
+const mktOpen=t=>{const d=tdow(t);return d!==0&&d!==6};
+const cleanBars=b=>(b||[]).filter(x=>mktOpen(x.t)&&x.h>x.l);
 const inWin=(z,t,a,b)=>{const h=mH(z,t);return h>=a&&h<b};
 
 /* ---------- indicators on OHLC bars ---------- */
@@ -2452,6 +2455,8 @@ function sigG(ctx,i){const S=SG().G,b=ctx.b[i],p=ctx.b[i-1],atr=ctx.atr[i],B=ctx
   return null}
 Object.assign(STRAT.A,{fn:sigA});Object.assign(STRAT.B,{fn:sigB});Object.assign(STRAT.C,{fn:sigC});Object.assign(STRAT.D,{fn:sigD});Object.assign(STRAT.E,{fn:sigE});Object.assign(STRAT.F,{fn:sigF});Object.assign(STRAT.G,{fn:sigG});
 /* which strategy may fire on bar i, given today's earlier signals (shared by live and backtest so both behave the same) */
+/* run one strategy on bar i and reject stops too tight to trade (spread would eat them) */
+function pickSig(id,ctx,i){const s=STRAT[id].fn(ctx,i);return s&&Math.abs(s.entry-s.sl)>=(SG().minStop||0)?s:null}
 function stratReady(id,ctx,i,mine){const d=STRAT[id],P=SG()[id];if(d.once)return !mine.length;const last=mine[mine.length-1];return !last||ctx.b[i].t-last>(P.cooldown||6)*3e5}
 
 /* ---------- filters ---------- */
@@ -2480,7 +2485,7 @@ function runBacktest(b5,opt,ctx){ctx=ctx||buildCtx(b5);const S=SG(),out=[],day={
     if(pos||i<70)continue;
     const dk=ctx.td[i],D=day[dk]||(day[dk]={n:0,loss:0,R:0,by:{}});
     if(opt.guard&&(D.n>=S.maxDay||D.loss>=S.maxLoss||D.R<=-S.dayLossR))continue;
-    let s=null;for(const id of ids){if(!stratReady(id,ctx,i,D.by[id]||[]))continue;s=STRAT[id].fn(ctx,i);if(s)break}
+    let s=null;for(const id of ids){if(!stratReady(id,ctx,i,D.by[id]||[]))continue;s=pickSig(id,ctx,i);if(s)break}
     if(s&&opt.news&&newsBlocked(s.t))s=null;
     if(s){D.n++;(D.by[s.strat]||(D.by[s.strat]=[])).push(s.bar);pos=openPos(s,opt)}}
   if(pos){const b=b5[b5.length-1];pos.real+=pos.rem*((pos.dir==='long'?b.c-pos.entry:pos.entry-b.c)/pos.risk);out.push({...pos.s,R:+(pos.real-pos.cost).toFixed(3),exit:'Open',exitT:b.t,risk:pos.risk})}
@@ -2508,7 +2513,7 @@ function feedStart(){if(FEED.ws||!tdKey()||!navigator.onLine)return;let ws;try{w
 function feedStop(){FEED.status='stopped';if(FEED.ws)try{FEED.ws.close()}catch(e){}FEED.ws=null}
 addEventListener('online',()=>{if(FEED.status!=='stopped')feedStart()});
 async function seedLive(force){if(LIVE.loading||!tdKey())return;if(!force&&LIVE.b5&&Date.now()-LIVE.at<60*6e4)return;LIVE.loading=true;
-  try{const b5=await tdBars('5min',700);await new Promise(r=>setTimeout(r,400));const h1=await tdBars('1h',160);
+  try{const b5=cleanBars(await tdBars('5min',700));await new Promise(r=>setTimeout(r,400));const h1=cleanBars(await tdBars('1h',160));
     if(LIVE.b5){const last=LIVE.b5[LIVE.b5.length-1];const lastR=b5[b5.length-1];if(last&&lastR&&last.t>lastR.t)b5.push(...LIVE.b5.filter(x=>x.t>lastR.t))}
     LIVE.b5=b5.slice(-900);LIVE.h1=h1;LIVE.at=Date.now();LIVE.err=null;if(!FEED.open){const d0=b5.filter(x=>tday(x.t)===tday(Date.now()));if(d0.length)FEED.open=d0[0].o}
     if(FEED.px==null){FEED.px=b5[b5.length-1].c;FEED.pxT=b5[b5.length-1].t}
@@ -2531,7 +2536,7 @@ function onBarClose(){const S=SG();if(!LIVE.b5||LIVE.b5.length<80)return;const b
   const mine=state.trades.filter(t=>t.signalId&&tday(Date.parse(t.closeTime))===dk);
   const dayR=mine.reduce((a,t)=>a+(t.sigRisk?+t.pnl/t.sigRisk:(calc(t).r||0)),0),losses=mine.filter(t=>+t.pnl<0).length;
   if(today.length>=S.maxDay||losses>=S.maxLoss||dayR<=-S.dayLossR){save();return}
-  let s=null;for(const id of SORDER){if(!S[id].on||!stratReady(id,ctx,i,today.filter(x=>x.strat===id).map(x=>x.bar)))continue;s=STRAT[id].fn(ctx,i);if(s)break}
+  let s=null;for(const id of SORDER){if(!S[id].on||!stratReady(id,ctx,i,today.filter(x=>x.strat===id).map(x=>x.bar)))continue;s=pickSig(id,ctx,i);if(s)break}
   if(!s||state.sigLog.some(x=>x.id===s.id)){save();return}
   const nb=newsBlocked(s.t);if(nb){s.status='blocked';s.blockedBy=`${nb.c} ${nb.title}`}else s.status='new';
   const cf=confluence(s);s.score=cf.score;s.cwhy=cf.why;if(s.status==='new'&&s.score<S.minScore)s.status='filtered';
@@ -2759,7 +2764,7 @@ function sigRules(v){const S=SG(),f=(id,lab,val,step,suf)=>`<label>${lab}<input 
   <div class="grid g2e" style="margin-top:12px">${SORDER.map(card).join('')}</div>
   <div class="card" style="margin-top:12px"><h3>Risk & guardrails</h3><div class="form">
     ${f('riskPct','Risk per trade %',state.settings.riskPct,.1)}${f('maxDay','Max signals / day',S.maxDay,1)}${f('maxLoss','Stop after losses',S.maxLoss,1)}${f('dayLossR','Daily loss limit (R)',S.dayLossR,.5)}
-    ${f('spread','Spread / costs $',S.spread,.05)}${f('expiryBars','Signal expires after (bars)',S.expiryBars,1)}${f('minScore','Min score to alert',S.minScore,5)}${f('newsBefore','News lock before (min)',S.newsBefore,5)}${f('newsAfter','News lock after (min)',S.newsAfter,5)}
+    ${f('spread','Spread / costs $',S.spread,.05)}${f('minStop','Min stop distance $',S.minStop,.1)}${f('expiryBars','Signal expires after (bars)',S.expiryBars,1)}${f('minScore','Min score to alert',S.minScore,5)}${f('newsBefore','News lock before (min)',S.newsBefore,5)}${f('newsAfter','News lock after (min)',S.newsAfter,5)}
     <label>Half off at Target 1<select data-rule="partial"><option value="1" ${S.partial?'selected':''}>Yes, then stop to breakeven</option><option value="0" ${S.partial?'':'selected'}>No, all to Target 2</option></select></label>
     <label>News filter<select data-rule="news"><option value="1" ${S.news?'selected':''}>On (high-impact USD)</option><option value="0" ${S.news?'':'selected'}>Off</option></select></label></div>
     <div class="row" style="margin-top:14px"><button class="btn primary" data-rsave>Save rules</button><button class="btn ghost" data-rreset>Reset to defaults</button><span class="dim" style="font-size:12px">Run the backtester after changing rules to see the effect.</span></div></div>`}
@@ -2785,7 +2790,7 @@ async function btFetch(months,prog){let cache=await hist.get('XAU5')||{bars:[]};
 async function btRun(){const B=ui.bt;if(B.busy)return;if(!tdKey())return toast('Turn on Live mode first (Markets → Tools)');
   const ids=SORDER.filter(k=>B[k]);if(!ids.length)return toast('Pick at least one strategy');B.busy=true;B.msg='Starting…';B.res=null;B.board=null;render(false);
   const prog=m=>{B.msg=m;const el=$('#btMsg');if(el)el.textContent=m};
-  try{const bars=await btFetch(BT_MONTHS[B.period],prog);prog(`Simulating ${bars.length.toLocaleString()} candles × ${SORDER.length} strategies…`);await sleep(30);
+  try{const bars=cleanBars(await btFetch(BT_MONTHS[B.period],prog));prog(`Simulating ${bars.length.toLocaleString()} candles × ${SORDER.length} strategies…`);await sleep(30);
     const opt={partial:B.partial??SG().partial,guard:B.guard,news:B.news,spread:B.spread??SG().spread},risk=B.risk??(+state.settings.riskPct||1);
     const from=Date.now()-BT_MONTHS[B.period]*30.5*864e5,inP=bars.filter(b=>b.t>=from),ctx=buildCtx(bars);
     const trades=runBacktest(bars,{...opt,strats:ids},ctx).filter(t=>t.t>=from);
@@ -2942,7 +2947,7 @@ function buildBtPDF(lib,R,board){
   for(const k of SORDER){const d=STRAT[k];fc(hx(d.col));doc.circle(M+1.3,y-1,1.1,'F');F('bold',7.2);tc(C.ink);T(d.name,M+4,y);F('normal',6.4);tc(C.mut);
     const L1=doc.splitTextToSize(clean(d.desc),CW-4),L2=doc.splitTextToSize(clean(rules[k]),CW-4);doc.text(L1,M+4,y+3.6);tc(C.dim);doc.text(L2,M+4,y+3.6+L1.length*2.9);y+=5.6+(L1.length+L2.length)*2.9}
   y+=3;sec('Time handling',M,y);y+=5;F('normal',6.4);tc(C.mut);
-  doc.text(doc.splitTextToSize(clean(`Strategy windows use London or New York clock time, with daylight saving applied, so the rules behave the same whatever time zone the app runs in. A trading day rolls over at 17:00 New York. Open trades close at 16:00 New York. Dates in the trade list are shown in ${zone}. Candles: Twelve Data XAU/USD, 5 minutes. If a candle touches both stop and target, the stop is assumed to fill first.`),CW),M,y);
+  doc.text(doc.splitTextToSize(clean(`Strategy windows use London or New York clock time, with daylight saving applied, so the rules behave the same whatever time zone the app runs in. A trading day rolls over at 17:00 New York. Open trades close at 16:00 New York. Dates in the trade list are shown in ${zone}. Candles: Twelve Data XAU/USD, 5 minutes; weekend candles (market closed) are removed and stops tighter than $${S.minStop} are skipped. If a candle touches both stop and target, the stop is assumed to fill first.`),CW),M,y);
 
   /* ---------------- PAGE 3+: trade list ---------------- */
   const rows=R.T.map((t,i)=>({...t,i}));let done=0;
