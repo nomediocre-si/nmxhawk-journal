@@ -1,5 +1,5 @@
 // NMxHawk Journal service worker (only touches its own nmj-* caches, so it can share a domain with other apps): works offline, updates in the background.
-const VERSION = 'nmj-v5.0.0';
+const VERSION = 'nmj-v5.1.0';
 const PDF_LIB = 'https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js';
 const SHELL = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png', './icon-maskable-512.png', './apple-touch-icon.png'];
 

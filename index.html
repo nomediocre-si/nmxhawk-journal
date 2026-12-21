@@ -423,6 +423,21 @@ html.nomotion .sp-mark .glint{opacity:0!important}
   .sheet-f{flex-wrap:wrap}.sheet-f .dim{display:none}
 }
 
+/* ---------- v5.1: cloud sync ---------- */
+.cloudbtn{position:relative}.cloudbtn svg{display:block}
+.cloudbtn .cldot{position:absolute;right:5px;top:5px;width:8px;height:8px;border-radius:50%;border:2px solid var(--bg);background:transparent;display:none}
+.cloudbtn[data-st="ok"] .cldot{display:block;background:var(--green)}.cloudbtn[data-st="syncing"] .cldot{display:block;background:var(--gold);animation:clp 1s ease-in-out infinite}
+.cloudbtn[data-st="offline"] .cldot{display:block;background:var(--dim)}.cloudbtn[data-st="error"] .cldot{display:block;background:var(--red)}.cloudbtn[data-st="off"]{opacity:.65}
+@keyframes clp{50%{opacity:.3;transform:scale(.8)}}
+.clsheet{max-width:500px}.clintro{color:var(--muted);line-height:1.55;margin:0 0 14px}
+.clstat{display:flex;gap:12px;align-items:center;padding:12px 14px;border-radius:12px;background:var(--panel2);border:1px solid var(--line)}
+.clstat .cldot{width:10px;height:10px;border-radius:50%;flex:none;background:var(--dim)}.clstat.ok .cldot{background:var(--green);box-shadow:0 0 0 4px rgba(var(--g-rgb),.15)}.clstat.syncing .cldot{background:var(--gold);animation:clp 1s infinite}.clstat.error .cldot{background:var(--red)}
+.clstat div{display:flex;flex-direction:column;gap:2px}.clstat span{font-size:12px;color:var(--muted)}
+.clerr{color:var(--red);font-size:12.5px;margin:10px 0 0}
+.clsetup{margin-top:16px;border-top:1px solid var(--line);padding-top:12px;font-size:12.5px;color:var(--muted)}.clsetup summary{cursor:pointer;color:var(--text);font-weight:600}
+.clsetup ol{padding-left:18px;line-height:1.6}.clsetup code{font-size:11.5px;background:var(--panel2);padding:1px 5px;border-radius:4px;word-break:break-all}
+.clsql{max-height:180px;overflow:auto;background:var(--panel2);border:1px solid var(--line);border-radius:8px;padding:10px;font-size:10.5px;line-height:1.45;white-space:pre;color:var(--text);margin:8px 0}
+
 /* ---------- v5.0: Stocks & Options desk ---------- */
 .mk-eq .amp{color:var(--blue);margin:0 1px}
 .mk-eq.active{background:linear-gradient(135deg,rgba(var(--b-rgb),.2),rgba(var(--b-rgb),.05))!important;box-shadow:inset 0 0 0 1px rgba(var(--b-rgb),.45)!important;color:var(--text)!important}
@@ -520,7 +535,7 @@ html.nomotion .sp-mark .glint{opacity:0!important}
 <main id="app"></main>
 <nav class="bnav hide" id="bnav3" aria-label="Stocks and options sections"><button type="button" data-eqv="dashboard"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg><span>Home</span></button><button type="button" data-eqv="trading"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/></svg><span>Stocks</span></button><button type="button" data-eqv="portfolio"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12A9 9 0 1 1 12 3v9z"/><path d="M15 3.5A9 9 0 0 1 20.5 9H15z"/></svg><span>Portfolio</span></button><button type="button" data-eqv="options"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg><span>Options</span></button><button type="button" data-eqv="analytics"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M7 14l3-3 3 3 5-6"/></svg><span>Analytics</span></button><button type="button" data-eqv="settings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M2 12h3M19 12h3M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"/></svg><span>Settings</span></button></nav>
 <nav class="bnav" id="bnav" aria-label="Sections"><button type="button" data-view="dashboard"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7.5" height="9" rx="1.5"/><rect x="13.5" y="3" width="7.5" height="5.5" rx="1.5"/><rect x="13.5" y="11.5" width="7.5" height="9.5" rx="1.5"/><rect x="3" y="15" width="7.5" height="6" rx="1.5"/></svg><span>Home</span></button><button type="button" data-view="journal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z"/><path d="M5 17a3 3 0 0 1 3-3h11"/><path d="M9 8h6"/></svg><span>Journal</span></button><button type="button" data-view="analytics"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10"/><path d="M10 20V4"/><path d="M16 20v-7"/><path d="M21 20H3"/></svg><span>Analytics</span></button><button type="button" data-view="calendar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><span>Calendar</span></button><button type="button" data-view="lab"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6M10 3v6l-5.5 9.5A2 2 0 0 0 6.2 21h11.6a2 2 0 0 0 1.7-2.5L14 9V3"/><path d="M7.5 15h9"/></svg><span>Edge Lab</span><i class=nd></i></button><button type="button" data-view="settings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg><span>Settings</span></button></nav>
-<footer><span>Data is stored on this device only. Back it up from Settings regularly.</span><span class="mono">NMxHawk Journal v5.0</span></footer>
+<footer><span>Saved on this device. Sign in with ☁ to keep a copy in your cloud account.</span><span class="mono">NMxHawk Journal v5.1</span></footer>
 
 <!-- log / edit modal -->
 <div class="modal" id="modal">
@@ -2134,6 +2149,162 @@ function eqBuildPDF(lib,Rg){const doc=new lib.jsPDF({unit:'mm',format:'a4',compr
   const N=doc.getNumberOfPages();for(let p=1;p<=N;p++){doc.setPage(p);dc(C.line);doc.setLineWidth(.2);doc.line(M,H-12,W-M,H-12);F('normal',6.3);tc(C.dim);T(`NMxHawk Journal · Stocks & options · ${gen.toLocaleString('en-US',{dateStyle:'medium',timeStyle:'short'})}`,M,H-7.5);
     T('For personal review only. Past performance does not guarantee future results.',W/2+12,H-7.5,{align:'center'});T(`Page ${p} of ${N}`,W-M,H-7.5,{align:'right'})}
   return doc}
+
+/* ======================= v5.1: cloud sync (Supabase) ======================= */
+/* Data stays on the device too (works offline). When signed in, both journals sync to the user's own rows:
+   table nmj_docs (one row per journal: 'forex', 'eq') and private bucket nmj-images. Row-level security keeps each account's data private. */
+const CLOUD={url:'https://cveubgsnrokuksstlvbi.supabase.co',key:'sb_publishable_yYVNEsygArw_a87DOHc6LQ_glBGYkwU'};
+const CL_SESS='nm-cloud-session',CL_IMG='nm-cloud-img',CL_SHADOW='nm-cloud-shadow-';
+const CL={status:'off',msg:'',last:+(localStorage.getItem('nm-cloud-last')||0),busy:false,again:false,timer:null,view:'in',setup:false};
+const clLS={get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}},del(k){try{localStorage.removeItem(k)}catch(e){}}};
+const clJwt=t=>{try{return JSON.parse(decodeURIComponent(escape(atob(t.split('.')[1].replace(/-/g,'+').replace(/_/g,'/')))))}catch(e){return {}}};
+const clUser=()=>clLS.get(CL_SESS,null);
+function clStore(j){const p=clJwt(j.access_token),s={at:j.access_token,rt:j.refresh_token,exp:Date.now()+((j.expires_in||3600)-60)*1000,uid:p.sub||(j.user&&j.user.id),email:p.email||(j.user&&j.user.email)||''};clLS.set(CL_SESS,s);return s}
+async function clApi(path,o={},auth=true){const h=Object.assign({apikey:CLOUD.key},o.headers||{});if(auth){const s=await clSession();if(!s){const e=new Error('signed-out');e.signedOut=true;throw e}h.Authorization='Bearer '+s.at}
+  const r=await fetch(CLOUD.url+path,Object.assign({},o,{headers:h}));if(!r.ok){let j={};try{j=await r.json()}catch(_){}const e=new Error(j.msg||j.error_description||j.message||j.error||('HTTP '+r.status));e.status=r.status;e.code=j.code||j.error_code;throw e}
+  if(path.startsWith('/storage/')&&o.method!=='POST'&&o.method!=='DELETE')return r;const t=await r.text();try{return t?JSON.parse(t):null}catch(_){return t}}
+async function clSession(){let s=clUser();if(!s)return null;if(Date.now()<s.exp)return s;
+  try{const j=await clApi('/auth/v1/token?grant_type=refresh_token',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({refresh_token:s.rt})},false);return clStore(j)}
+  catch(e){if(e.status&&e.status<500){clLS.del(CL_SESS);clSet('off','Your session expired. Sign in again to keep syncing.')}else throw e;return null}}
+const clRedirect=()=>location.origin+location.pathname;
+async function clSignIn(email,pw){const j=await clApi('/auth/v1/token?grant_type=password',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email,password:pw})},false);clStore(j);clFirst=true;await clSync(true)}
+async function clSignUp(email,pw){const j=await clApi('/auth/v1/signup?redirect_to='+encodeURIComponent(clRedirect()),{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email,password:pw})},false);
+  if(j.access_token){clStore(j);clFirst=true;await clSync(true);return 'in'}return 'confirm'}
+async function clRecover(email){await clApi('/auth/v1/recover?redirect_to='+encodeURIComponent(clRedirect()),{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email})},false)}
+async function clSignOut(wipe){const s=clUser();if(s)try{await fetch(CLOUD.url+'/auth/v1/logout',{method:'POST',headers:{apikey:CLOUD.key,Authorization:'Bearer '+s.at}})}catch(e){}
+  clLS.del(CL_SESS);clLS.del(CL_IMG);['forex','eq'].forEach(k=>clLS.del(CL_SHADOW+k));clLS.del('nm-cloud-last');CL.last=0;
+  if(wipe){try{localStorage.removeItem(KEY);localStorage.removeItem(EQ_KEY)}catch(e){}await idb.clear();location.reload();return}
+  clSet('off','');render(false)}
+
+/* ---------- the two journals as sync documents ---------- */
+const CL_DOCS={forex:{get:()=>state,save:()=>saveRaw(),put:v=>{for(const k of Object.keys(state))delete state[k];Object.assign(state,v);saveRaw()}},
+  eq:{get:()=>eq,save:()=>eqSaveRaw(),put:v=>{for(const k of Object.keys(eq))delete eq[k];Object.assign(eq,v);eq.settings=Object.assign({},EQ_DEF,eq.settings||{});eqSaveRaw()}}};
+const clHash=s=>{let h=5381;for(let i=0;i<s.length;i++)h=((h<<5)+h+s.charCodeAt(i))|0;return h};
+/* key-order-independent JSON (the database reorders object keys) */
+const clCanon=v=>v===null||typeof v!=='object'?JSON.stringify(v===undefined?null:v):Array.isArray(v)?'['+v.map(clCanon).join(',')+']':'{'+Object.keys(v).filter(k=>v[k]!==undefined).sort().map(k=>JSON.stringify(k)+':'+clCanon(v[k])).join(',')+'}';
+const clBare=t=>{const c=Object.assign({},t);delete c._u;return clCanon(c)};
+const clMeta=d=>{const c=Object.assign({},d);delete c.trades;delete c._del;delete c._mu;return clCanon(c)};
+/* stamp trades that changed since the last sync, and record deletions */
+function clStamp(key){const d=CL_DOCS[key].get(),sh=clLS.get(CL_SHADOW+key,null),now=Date.now();d.trades=d.trades||[];d._del=d._del||{};
+  if(!sh){for(const t of d.trades)if(!t._u)t._u=1;if(!d._mu)d._mu=1;return}
+  const seen=new Set();for(const t of d.trades){seen.add(t.id);if(sh.t[t.id]!==clHash(clBare(t)))t._u=now}
+  for(const id of Object.keys(sh.t))if(!seen.has(id))d._del[id]=now;
+  if(sh.m!==clHash(clMeta(d)))d._mu=now}
+function clShadow(key,d){const t={};for(const x of d.trades||[])t[x.id]=clHash(clBare(x));clLS.set(CL_SHADOW+key,{t,m:clHash(clMeta(d))})}
+function clMerge(L,R){const m=new Map();for(const t of R.trades||[])m.set(t.id,t);for(const t of L.trades||[]){const r=m.get(t.id);if(!r||(t._u||0)>=(r._u||0))m.set(t.id,t)}
+  const del=Object.assign({},R._del||{});for(const [id,ts] of Object.entries(L._del||{}))del[id]=Math.max(del[id]||0,ts);const cut=Date.now()-120*864e5;
+  for(const [id,ts] of Object.entries(del)){const t=m.get(id);if(t&&(t._u||0)<=ts)m.delete(id);if(ts<cut)delete del[id]}
+  const base=(R._mu||0)>(L._mu||0)?R:L,out=JSON.parse(clMeta(base));out._mu=Math.max(L._mu||0,R._mu||0);out._del=del;
+  /* keep this device's order, then add trades that only exist in the cloud */
+  const ord=[],seen=new Set();for(const t of [...(L.trades||[]),...(R.trades||[])])if(m.has(t.id)&&!seen.has(t.id)){seen.add(t.id);ord.push(m.get(t.id))}out.trades=ord;return out}
+const clSame=(a,b)=>clCanon(a)===clCanon(b);
+
+/* ---------- sync ---------- */
+let clFirst=false;
+function clSet(st,msg){CL.status=st;if(msg!=null)CL.msg=msg;clPaint()}
+function clSoon(ms=2500){if(!clUser())return;clearTimeout(CL.timer);CL.timer=setTimeout(()=>clSync(),ms)}
+async function clSync(loud){const s=clUser();if(!s)return clSet('off');if(CL.busy){CL.again=true;return}if(!navigator.onLine)return clSet('offline','Offline. Changes are saved on this device and will sync when you are back online.');
+  CL.busy=true;clSet('syncing','');let pulled=0;
+  try{const rows=await clApi('/rest/v1/nmj_docs?select=key,data,updated_at');const R={};for(const r of rows)R[r.key]=r.data;
+    for(const key of Object.keys(CL_DOCS)){clStamp(key);const L=CL_DOCS[key].get(),rem=R[key],merged=rem?clMerge(L,rem):JSON.parse(JSON.stringify(L));
+      if(!clSame(merged,L)){pulled+=Math.max(0,(merged.trades||[]).length-(L.trades||[]).length)||1;CL_DOCS[key].put(merged)}
+      if(!rem||!clSame(merged,rem))await clApi('/rest/v1/nmj_docs?on_conflict=user_id,key',{method:'POST',headers:{'Content-Type':'application/json',Prefer:'resolution=merge-duplicates,return=minimal'},body:JSON.stringify({user_id:s.uid,key,data:merged,updated_at:new Date().toISOString()})});
+      clShadow(key,CL_DOCS[key].get());CL_DOCS[key].save()}
+    CL.last=Date.now();try{localStorage.setItem('nm-cloud-last',CL.last)}catch(e){}CL.setup=false;clSet('ok','');
+    if(pulled)render(false);if(loud||clFirst)toast(clFirst?`☁ Signed in as ${s.email}. Your journal is synced.`:'☁ Synced',true);clFirst=false;
+    clImages()}
+  catch(e){if(e.signedOut)clSet('off');else if(e.status===404||e.code==='42P01'||/nmj_docs|relation|schema cache/i.test(e.message)){CL.setup=true;clSet('error','The cloud tables are not set up yet. Run the setup script once (Cloud sync → Setup).')}
+    else if(!navigator.onLine||/failed to fetch|networkerror|load failed|network request/i.test(e.message))clSet('offline','Offline. Will sync when you are back online.');else{console.error('sync',e);clSet('error',e.message)}}
+  finally{CL.busy=false;if(CL.again){CL.again=false;clSoon(800)}}}
+
+/* ---------- pictures ---------- */
+const clImgKey=id=>`${clUser().uid}/${id}.jpg`;
+async function clImages(){const s=clUser();if(!s)return;const done=new Set(clLS.get(CL_IMG,[])),all=[...state.trades,...eq.trades].filter(t=>t.hasImage&&!done.has(t.id));
+  for(const t of all){try{const d=await idbRaw.get(t.id);if(!d)continue;const blob=await (await fetch(d)).blob();
+      await clApi('/storage/v1/object/nmj-images/'+clImgKey(t.id),{method:'POST',headers:{'Content-Type':blob.type||'image/jpeg','x-upsert':'true'},body:blob});done.add(t.id);clLS.set(CL_IMG,[...done])}catch(e){if(e.signedOut)return;break}}
+  const gone=[...done].filter(id=>![...state.trades,...eq.trades].some(t=>t.id===id&&t.hasImage));
+  for(const id of gone){try{await clApi('/storage/v1/object/nmj-images/'+clImgKey(id),{method:'DELETE'})}catch(e){}done.delete(id)}clLS.set(CL_IMG,[...done]);clPaint()}
+async function clImgGet(id){if(!clUser())return null;try{const r=await clApi('/storage/v1/object/authenticated/nmj-images/'+clImgKey(id));const b=await r.blob();
+  const d=await new Promise(res=>{const f=new FileReader();f.onload=()=>res(f.result);f.readAsDataURL(b)});await idbRaw.set(id,d);const s=new Set(clLS.get(CL_IMG,[]));s.add(id);clLS.set(CL_IMG,[...s]);return d}catch(e){return null}}
+
+/* ---------- hooks: every local save schedules a sync; pictures fetch from the cloud when missing ---------- */
+const saveRaw=save,eqSaveRaw=eqSave;
+save=function(){saveRaw();clSoon()};eqSave=function(){eqSaveRaw();clSoon()};
+const idbRaw={get:idb.get.bind(idb),set:idb.set.bind(idb),del:idb.del.bind(idb)};
+idb.get=async k=>{const d=await idbRaw.get(k);if(d)return d;return clImgGet(k)};
+idb.set=async(k,v)=>{const r=await idbRaw.set(k,v);const s=new Set(clLS.get(CL_IMG,[]));if(s.delete(k))clLS.set(CL_IMG,[...s]);clSoon();return r};
+
+/* ---------- button + panel ---------- */
+const CL_SQL=`-- NMxHawk Journal cloud sync: run once in Supabase → SQL Editor
+create table if not exists public.nmj_docs (
+  user_id uuid not null default auth.uid() references auth.users(id) on delete cascade,
+  key text not null,
+  data jsonb not null,
+  updated_at timestamptz not null default now(),
+  primary key (user_id, key)
+);
+alter table public.nmj_docs enable row level security;
+drop policy if exists "nmj docs own rows" on public.nmj_docs;
+create policy "nmj docs own rows" on public.nmj_docs for all to authenticated
+  using (auth.uid() = user_id) with check (auth.uid() = user_id);
+
+insert into storage.buckets (id, name, public) values ('nmj-images', 'nmj-images', false)
+  on conflict (id) do nothing;
+drop policy if exists "nmj images own files" on storage.objects;
+create policy "nmj images own files" on storage.objects for all to authenticated
+  using (bucket_id = 'nmj-images' and (storage.foldername(name))[1] = auth.uid()::text)
+  with check (bucket_id = 'nmj-images' and (storage.foldername(name))[1] = auth.uid()::text);`;
+function clPaint(){const b=$('#cloudBtn');if(b){const st=clUser()?CL.status:'off';b.dataset.st=st;b.title=st==='ok'?`Synced${CL.last?' · '+clAgo(CL.last):''}`:st==='syncing'?'Syncing…':st==='offline'?'Offline: will sync later':st==='error'?'Sync problem: tap for details':'Cloud sync is off: tap to sign in'}
+  const m=$('#cloudModal');if(m&&m.classList.contains('open'))clRender()}
+const clAgo=t=>{const s=(Date.now()-t)/1000;return s<60?'just now':s<3600?Math.floor(s/60)+' min ago':s<86400?Math.floor(s/3600)+' h ago':new Date(t).toLocaleDateString()};
+function clOpen(v){let m=$('#cloudModal');if(!m){m=document.createElement('div');m.className='modal';m.id='cloudModal';m.innerHTML='<div class="sheet clsheet"><div class="sheet-h"><h2>☁ Cloud sync</h2><button class="btn sm ghost" data-cl="close" aria-label="Close">✕</button></div><div class="sheet-b" id="clBody"></div></div>';document.body.appendChild(m)}
+  if(v)CL.view=v;m.classList.add('open');document.body.style.overflow='hidden';clRender()}
+function clClose(){const m=$('#cloudModal');if(m)m.classList.remove('open');document.body.style.overflow=''}
+function clRender(){const b=$('#clBody');if(!b)return;const u=clUser(),v=CL.view;
+  const setup=`<details class="clsetup" ${CL.setup?'open':''}><summary>Setup (one time, in Supabase)</summary><ol><li>Open your Supabase project → <b>SQL Editor</b> → New query.</li><li>Paste this script and press <b>Run</b>. It creates the journal's own table and picture folder; nothing else in the project is touched.</li></ol>
+    <pre class="clsql" id="clSql">${esc(CL_SQL)}</pre><button class="btn sm" data-cl="copysql">Copy script</button>
+    <ol start="3"><li>Optional: <b>Authentication → URL Configuration → Redirect URLs</b> → add <code>${esc(clRedirect())}</code> so email links open the journal.</li></ol></details>`;
+  if(v==='newpw'){b.innerHTML=`<p>Choose a new password for <b>${esc(u?u.email:'')}</b>.</p><div class="form"><label class="s2">New password<input id="clPw" type="password" autocomplete="new-password" minlength="6"></label></div><div class="row" style="margin-top:12px"><button class="btn primary" data-cl="setpw">Save password</button></div>`;return}
+  if(u){const st=CL.status,n1=(state.trades||[]).length,n2=(eq.trades||[]).length,imgs=[...state.trades,...eq.trades].filter(t=>t.hasImage).length,up=clLS.get(CL_IMG,[]).length;
+    b.innerHTML=`<div class="clstat ${st}"><span class="cldot"></span><div><b>${st==='ok'?'Synced':st==='syncing'?'Syncing…':st==='offline'?'Offline':st==='error'?'Sync problem':'Not synced yet'}</b><span>${esc(CL.msg||(CL.last?'Last synced '+clAgo(CL.last):''))}</span></div></div>
+      <div class="dgrid" style="margin-top:14px"><div><span>Account</span><b>${esc(u.email)}</b></div><div><span>Forex trades</span><b class="mono">${n1}</b></div><div><span>Stocks &amp; options</span><b class="mono">${n2}</b></div><div><span>Pictures in the cloud</span><b class="mono">${Math.min(up,imgs)} / ${imgs}</b></div></div>
+      <p class="hint">Everything is also kept on this device, so the journal works offline. Changes sync a few seconds after you save, and whenever you open the app. Sign in with the same email on your phone and PC to see the same journal.</p>
+      <div class="row" style="margin-top:12px"><button class="btn primary" data-cl="sync" ${st==='syncing'?'disabled':''}>↻ Sync now</button><button class="btn ghost" data-cl="out">Sign out</button></div>${st==='error'?setup:''}`;return}
+  if(v==='confirm'){b.innerHTML=`<div class="clstat ok"><span class="cldot"></span><div><b>Check your email</b><span>We sent a confirmation link to ${esc(CL.email||'your inbox')}.</span></div></div><p class="hint">Click the link, then come back here and sign in. Already had an account on this Supabase project from your other app? No email will come: just sign in with that password. If the link opens another app of yours, add this journal's address in Supabase (see Setup below), or just sign in here after confirming.</p><div class="row" style="margin-top:12px"><button class="btn primary" data-cl="v-in">Sign in</button></div>${setup}`;return}
+  const up=v==='up',fg=v==='forgot';
+  b.innerHTML=`<p class="clintro">Keep your Forex and Stocks &amp; Options journals in your own private cloud account, the same on every device. Your trades also stay on this device and work offline.</p>
+    <div class="seg" style="margin-bottom:12px"><button type="button" data-cl="v-in" class="${!up&&!fg?'on':''}">Sign in</button><button type="button" data-cl="v-up" class="${up?'on':''}">Create account</button></div>
+    <div class="form"><label class="s2">Email<input id="clEmail" type="email" autocomplete="email" value="${esc(CL.email||'')}"></label>${fg?'':`<label class="s2">Password<input id="clPw" type="password" autocomplete="${up?'new-password':'current-password'}" minlength="6"></label>`}</div>
+    ${CL.msg&&CL.status!=='ok'?`<p class="clerr">${esc(CL.msg)}</p>`:''}
+    <div class="row" style="margin-top:12px"><button class="btn primary" data-cl="${fg?'forgot':up?'signup':'signin'}">${fg?'Send reset link':up?'Create account':'Sign in'}</button>${!up&&!fg?'<button type="button" class="lnk" data-cl="v-forgot">Forgot password?</button>':''}${fg?'<button type="button" class="lnk" data-cl="v-in">Back</button>':''}</div>
+    <p class="hint">${up?'At least 6 characters. You will get one confirmation email.':'Already have an account for your other app on this Supabase project? The same email and password work here, and your journal data stays separate.'}</p>${setup}`;
+  setTimeout(()=>{const e=$('#clEmail');if(e&&!e.value)e.focus()},30)}
+document.addEventListener('click',async e=>{const el=e.target.closest('[data-cl]');if(!el)return;const a=el.dataset.cl,em=()=>($('#clEmail')||{}).value?.trim(),pw=()=>($('#clPw')||{}).value||'';
+  if(a==='open')return clOpen();if(a==='close')return clClose();if(a.startsWith('v-')){CL.view=a.slice(2);CL.msg='';return clRender()}
+  if(a==='copysql'){try{await navigator.clipboard.writeText(CL_SQL);toast('Setup script copied',true)}catch(_){const r=document.createRange();r.selectNodeContents($('#clSql'));getSelection().removeAllRanges();getSelection().addRange(r);toast('Select-all done: press Ctrl+C')}return}
+  if(a==='sync'){clSync(true);return}
+  if(a==='out'){const wipe=confirm('Sign out.\n\nOK = also remove the journal from THIS device (it stays safe in your cloud account).\nCancel = sign out but keep everything on this device.');await clSignOut(wipe);toast('Signed out');clRender();return}
+  const busy=t=>{el.disabled=true;el.innerHTML='<span class="spin"></span> '+t};CL.email=em()||CL.email;
+  try{if(a==='signin'){if(!em()||!pw())return toast('Enter your email and password');busy('Signing in…');CL.msg='';await clSignIn(em(),pw());clRender()}
+    else if(a==='signup'){if(!em()||pw().length<6)return toast('Use an email and a password of at least 6 characters');busy('Creating…');const r=await clSignUp(em(),pw());CL.view=r==='confirm'?'confirm':'in';clRender()}
+    else if(a==='forgot'){if(!em())return toast('Enter your email');busy('Sending…');await clRecover(em());toast('Reset link sent. Check your email.',true);CL.view='in';clRender()}
+    else if(a==='setpw'){if(pw().length<6)return toast('At least 6 characters');busy('Saving…');await clApi('/auth/v1/user',{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify({password:pw()})});toast('Password changed',true);CL.view='in';clRender()}}
+  catch(err){const m=/invalid login/i.test(err.message)?'Wrong email or password.':/not confirmed/i.test(err.message)?'Confirm your email first (check your inbox), then sign in.':/already registered|already exists/i.test(err.message)?'That email already has an account. Sign in instead.':err instanceof TypeError?"Can't reach the cloud. Check your internet connection.":err.message;
+    CL.msg=m;CL.status='off';clRender()}});
+document.addEventListener('keydown',e=>{const m=$('#cloudModal');if(!m||!m.classList.contains('open'))return;if(e.key==='Escape')clClose();else if(e.key==='Enter'&&e.target.tagName==='INPUT'){const b=m.querySelector('.btn.primary');b&&b.click()}});
+
+/* ---------- start ---------- */
+(function(){const btn=document.createElement('button');btn.className='btn ghost icon cloudbtn';btn.id='cloudBtn';btn.dataset.cl='open';btn.setAttribute('aria-label','Cloud sync');
+  btn.innerHTML='<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M17.5 19a4.5 4.5 0 0 0 .5-8.97A6 6 0 0 0 6.34 8.5 4 4 0 0 0 6.5 19z"/></svg><i class="cldot"></i>';
+  const t=$('#themeBtn');if(t)t.parentNode.insertBefore(btn,t);
+  /* links from Supabase emails (confirm sign-up, reset password) arrive with a session in the address */
+  const h=new URLSearchParams(location.hash.slice(1));if(h.get('access_token')){clStore({access_token:h.get('access_token'),refresh_token:h.get('refresh_token'),expires_in:+h.get('expires_in')||3600});history.replaceState(null,'',location.pathname+location.search);clFirst=h.get('type')!=='recovery';
+    if(h.get('type')==='recovery')setTimeout(()=>clOpen('newpw'),300)}
+  else if(h.get('error_description')){history.replaceState(null,'',location.pathname+location.search);setTimeout(()=>{CL.msg=h.get('error_description');clOpen('in')},300)}
+  if(clUser()){CL.status='ok';setTimeout(()=>clSync(),1200)}clPaint();
+  document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&clUser()&&Date.now()-CL.last>30000)clSync()});
+  addEventListener('online',()=>clUser()&&clSync());addEventListener('offline',()=>clUser()&&clSet('offline','Offline. Changes are saved on this device and will sync when you are back online.'));
+  setInterval(()=>{if(clUser()&&document.visibilityState==='visible'&&Date.now()-CL.last>120000)clSync()},30000)})();
 
 /* ======================= PWA ======================= */
 let deferredPrompt=null;
