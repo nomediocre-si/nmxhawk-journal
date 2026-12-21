@@ -684,6 +684,14 @@ table.board .bstrat .sdot{margin-top:6px}table.board .bstrat b{display:block;fon
 .bd-n{white-space:nowrap}.seg.mini button{white-space:nowrap}.btpdf h3 em{margin-left:10px}
 .tznote{font-size:13px;line-height:1.55;color:var(--muted);border-left:3px solid var(--gold)}.tznote b{color:var(--text)}
 @media (max-width:720px){table.board .bstrat{min-width:200px}table.board .bstrat span{display:none}.btpdf .btn{width:100%;justify-content:center}}
+
+/* v3.3 robustness grid */
+.rob h3{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.robax{font-size:11.5px;margin:2px 0 0}table.robg th:first-child{width:48px}
+table.robg{width:100%;border-collapse:separate;border-spacing:4px;margin-top:4px}table.robg th{font-size:11px;font-weight:600;color:var(--muted);padding:4px;text-align:center}
+table.robg thead th:first-child,table.robg tbody th{text-align:left;font-size:10.5px}
+table.robg td{border-radius:8px;padding:10px 6px;text-align:center;border:2px solid transparent}table.robg td.base{border-color:var(--text)}
+table.robg td b{display:block;font-size:14px}table.robg td span{display:block;font-size:10.5px;margin-top:3px}
 </style>
 </head>
 <body>
@@ -725,7 +733,7 @@ table.board .bstrat .sdot{margin-top:6px}table.board .bstrat b{display:block;fon
 <nav class="bnav hide" id="bnav3" aria-label="Signals sections"><button type="button" data-sview="live"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg><span>Signals</span></button><button type="button" data-sview="backtest"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="m7 15 4-4 3 3 5-6"/></svg><span>Backtest</span></button><button type="button" data-sview="score"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M17 5h3v2a3 3 0 0 1-3 3M7 5H4v2a3 3 0 0 0 3 3"/></svg><span>Scorecard</span></button><button type="button" data-sview="rules"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/></svg><span>Rules</span></button><button type="button" data-market="desk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h4l2.5-6 4 12 2.5-6H21"/></svg><span>Markets</span></button><button type="button" data-market="forex"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z"/><path d="M5 17a3 3 0 0 1 3-3h11"/></svg><span>Journal</span></button></nav>
 <nav class="bnav hide" id="bnav2" aria-label="Markets sections"><button type="button" data-dview="overview"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h4l2.5-6 4 12 2.5-6H21"/></svg><span>Overview</span></button><button type="button" data-dview="scanner"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4.5"/><path d="M12 12 18 6"/></svg><span>Scanner</span></button><button type="button" data-dview="heatmap"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="8" height="8" rx="1.5"/><rect x="13" y="3" width="8" height="8" rx="1.5"/><rect x="3" y="13" width="8" height="8" rx="1.5"/><rect x="13" y="13" width="8" height="8" rx="1.5"/></svg><span>Heatmap</span></button><button type="button" data-dview="calendar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/><circle cx="12" cy="15.5" r="1.6"/></svg><span>Calendar</span></button><button type="button" data-dview="tools"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M8 11h2M12 11h2M16 11h0M8 15h2M12 15h2M8 18h2M12 18h2M16 15v3"/></svg><span>Tools</span></button><button type="button" data-market="forex"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z"/><path d="M5 17a3 3 0 0 1 3-3h11"/></svg><span>Journal</span></button></nav>
 <nav class="bnav" id="bnav" aria-label="Sections"><button type="button" data-view="dashboard"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7.5" height="9" rx="1.5"/><rect x="13.5" y="3" width="7.5" height="5.5" rx="1.5"/><rect x="13.5" y="11.5" width="7.5" height="9.5" rx="1.5"/><rect x="3" y="15" width="7.5" height="6" rx="1.5"/></svg><span>Home</span></button><button type="button" data-view="journal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z"/><path d="M5 17a3 3 0 0 1 3-3h11"/><path d="M9 8h6"/></svg><span>Journal</span></button><button type="button" data-view="analytics"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10"/><path d="M10 20V4"/><path d="M16 20v-7"/><path d="M21 20H3"/></svg><span>Analytics</span></button><button type="button" data-view="calendar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><span>Calendar</span></button><button type="button" data-view="lab"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6M10 3v6l-5.5 9.5A2 2 0 0 0 6.2 21h11.6a2 2 0 0 0 1.7-2.5L14 9V3"/><path d="M7.5 15h9"/></svg><span>Edge Lab</span><i class=nd></i></button><button type="button" data-view="settings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg><span>Settings</span></button></nav>
-<footer><span>Data is stored on this device only. Back it up from Settings regularly.</span><span class="mono">NMxHawk Journal v3.2</span></footer>
+<footer><span>Data is stored on this device only. Back it up from Settings regularly.</span><span class="mono">NMxHawk Journal v3.3</span></footer>
 
 <!-- log / edit modal -->
 <div class="modal" id="modal">
@@ -2339,26 +2347,19 @@ setInterval(()=>{if(ui.market!=='desk'||document.visibilityState!=='visible')ret
 
 /* ======================= v3.0: XAU/USD live feed, strategy engine & simulator ======================= */
 /* v3.1: every session time is market time (London / New York, daylight saving handled), never the device clock */
-/* v3.2: kept A + G, added H–L; B–F retired (still named so old signals display) */
+/* v3.3: only A + G remain; B–F and H–L retired (still named so old signals and trades display) */
 const SIG_DEF={on:true,sound:true,notify:false,spread:0.3,minStop:1.5,htf:50,partial:true,maxDay:3,maxLoss:2,dayLossR:2,news:true,newsBefore:30,newsAfter:15,minScore:0,expiryBars:3,
   A:{on:true,start:7,end:10,buf:0.1,minR:3,maxR:45,slBuf:0.5,minRR:1.5},
-  G:{on:true,len:20,mult:2,rsiLo:30,start:7,end:20,minTp1R:0.8,slMinAtr:0.6,slMaxAtr:2.5,cooldown:6},
-  H:{on:false,start:7,end:20,minR:3,maxR:25,tp1:1,tp2:2,cooldown:12},
-  I:{on:false,look:48,atrStop:1.5,start:7,end:19,tp1:2,tp2:4,cooldown:24},
-  J:{on:false,start:15,end:16.5,minMoveAtr:8,slBuf:0.3,slMinAtr:0.6,slMaxAtr:3,tp1:1,tp2:2},
-  K:{on:false,sq:0.6,avgLen:120,slMinAtr:0.8,slMaxAtr:3,start:7,end:20,tp1:1.5,tp2:3,cooldown:12},
-  L:{on:false,minGap:0.3,maxAge:24,slMinAtr:0.6,slMaxAtr:2.5,start:7,end:19,tp1:2,tp2:3,cooldown:12}};
+  G:{on:true,len:20,mult:2,rsiLo:30,start:7,end:20,minTp1R:0.8,slMinAtr:0.6,slMaxAtr:2.5,cooldown:6}};
 const STRAT={
   A:{name:'Asian range sweep',short:'Asian sweep',col:'#a78bfa',once:true,desc:'Price pokes past the Asian high or low in the London morning, then closes back inside. Fade it back toward the other side.'},
   G:{name:'Bollinger snap-back',short:'BB snap-back',col:'#a3e635',once:false,desc:'Price closes outside the Bollinger band with RSI stretched, then closes back inside. Target the middle band, never against the 1-hour trend.'},
-  H:{name:'1-hour inside bar breakout',short:'Inside bar',col:'#38bdf8',once:false,desc:'The last 1-hour candle sits inside the one before it (a pause). Trade the first 5-minute close outside it, stop on the other side.'},
-  I:{name:'4-hour high/low breakout',short:'4H breakout',col:'#f97316',once:false,desc:'Price closes above the highest high (or below the lowest low) of the last 4 hours, with the 1-hour trend. A plain momentum breakout.'},
-  J:{name:'London close reversal',short:'London close',col:'#e879f9',once:true,desc:'After a big one-way move since the London open, fade the first reversal candle around the London close (15:00–16:30 London).'},
-  K:{name:'Bollinger squeeze breakout',short:'BB squeeze',col:'#facc15',once:false,desc:'Bands get unusually narrow (quiet market), then price closes outside them. Go with the break, stop at the middle band.'},
-  L:{name:'Fair value gap retest',short:'FVG retest',col:'#34d399',once:false,desc:'A fast 3-candle move leaves a price gap in the direction of the 1-hour trend. Enter when price first dips back into the gap and holds.'},
   B:{name:'London breakout',short:'London breakout',col:'#f59e0b',retired:true},C:{name:'Trend pullback',short:'Trend pullback',col:'#60a5fa',retired:true},
   D:{name:'New York opening range',short:'NY open range',col:'#f472b6',retired:true},E:{name:'EMA 9/21 cross',short:'EMA cross',col:'#2dd4bf',retired:true},
-  F:{name:'Previous day high/low fakeout',short:'PDH/PDL fakeout',col:'#fb7185',retired:true}};
+  F:{name:'Previous day high/low fakeout',short:'PDH/PDL fakeout',col:'#fb7185',retired:true},
+  H:{name:'1-hour inside bar breakout',short:'Inside bar',col:'#38bdf8',retired:true},I:{name:'4-hour high/low breakout',short:'4H breakout',col:'#f97316',retired:true},
+  J:{name:'London close reversal',short:'London close',col:'#e879f9',retired:true},K:{name:'Bollinger squeeze breakout',short:'BB squeeze',col:'#facc15',retired:true},
+  L:{name:'Fair value gap retest',short:'FVG retest',col:'#34d399',retired:true}};
 const SORDER=Object.keys(STRAT).filter(k=>!STRAT[k].retired);
 const CH_EMA=21;
 (function(){const s=state.settings.sig||{},o=JSON.parse(JSON.stringify(SIG_DEF));for(const k in s){if(!(k in o)&&STRAT[k]&&STRAT[k].retired)continue;if(o[k]&&typeof o[k]==='object')Object.assign(o[k],s[k]);else o[k]=s[k]}
@@ -2393,13 +2394,9 @@ function buildCtx(b5,h1){const S=SG(),c=b5.map(x=>x.c);
   const ctx={b:b5,ema:emaArr(c,CH_EMA),rsi:rsiArr(c,14),atr:atrArr(b5,14),h1:h1&&h1.length?h1:aggBars(b5,36e5),td:b5.map(x=>tday(x.t)),bb:bbArr(c,S.G.len,S.G.mult)};
   ctx.h1e=emaArr(ctx.h1.map(x=>x.c),S.htf);ctx.hi=[];let k=-1;
   for(let i=0;i<b5.length;i++){const end=b5[i].t+3e5;while(k+1<ctx.h1.length&&ctx.h1[k+1].t+36e5<=end)k++;ctx.hi.push(k)}
-  ctx.asia={};ctx.lo={};ctx.sH=[];ctx.sL=[];
+  ctx.asia={};
   b5.forEach((x,i)=>{const key=ctx.td[i],lh=mH('L',x.t);if(lh<7){const r=ctx.asia[key]||(ctx.asia[key]={h:-Infinity,l:Infinity,n:0});r.h=Math.max(r.h,x.h);r.l=Math.min(r.l,x.l);r.n++}
-    /* London session so far: open price at 07:00 London and running high/low */
-    if(lh>=7&&lh<21){const s=ctx.lo[key]||(ctx.lo[key]={o:x.o,h:-Infinity,l:Infinity});s.h=Math.max(s.h,x.h);s.l=Math.min(s.l,x.l);ctx.sH[i]=s.h;ctx.sL[i]=s.l}});
-  /* Bollinger bandwidth and its rolling average, for the squeeze */
-  const B=ctx.bb,K=S.K.avgLen;ctx.bw=B.m.map((m,i)=>m?(B.u[i]-B.l[i])/m:null);ctx.bwAvg=Array(b5.length).fill(null);let sum=0,n=0;
-  for(let i=0;i<b5.length;i++){const v=ctx.bw[i];if(v!=null){sum+=v;n++}const o=i-K>=0?ctx.bw[i-K]:null;if(o!=null){sum-=o;n--}if(n>=K*0.8)ctx.bwAvg[i]=sum/n}
+});
   return ctx}
 function trendAt(ctx,i){const n=SG().htf,k=ctx.hi[i];if(k<n+3||ctx.h1e[k]==null||ctx.h1e[k-3]==null)return 0;const c=ctx.h1[k].c,e=ctx.h1e[k],e3=ctx.h1e[k-3];return c>e&&e>e3?1:c<e&&e<e3?-1:0}
 function mkSig(strat,dir,b,entry,sl,tp1,tp2,why){return {id:strat+'-'+b.t,strat,dir,t:b.t+3e5,bar:b.t,entry:+entry.toFixed(2),sl:+sl.toFixed(2),tp1:+tp1.toFixed(2),tp2:+tp2.toFixed(2),why}}
@@ -2425,40 +2422,7 @@ function sigG(ctx,i){const S=SG().G,b=ctx.b[i],p=ctx.b[i-1],atr=ctx.atr[i],B=ctx
   if(tr>=0&&p.c<B.l[i-1]&&rs<=S.rsiLo&&b.c>B.l[i]&&b.c>b.o)return go(1);
   if(tr<=0&&p.c>B.u[i-1]&&rs>=100-S.rsiLo&&b.c<B.u[i]&&b.c<b.o)return go(-1);
   return null}
-/* ---------- H: 1-hour inside bar breakout ---------- */
-function sigH(ctx,i){const S=SG().H,b=ctx.b[i],p=ctx.b[i-1],k=ctx.hi[i];if(k<2||!inWin('L',b.t,S.start,S.end))return null;const ib=ctx.h1[k],m=ctx.h1[k-1];
-  if(!(ib.h<=m.h&&ib.l>=m.l))return null;const rng=ib.h-ib.l;if(rng<S.minR||rng>S.maxR)return null;if(b.t>=ib.t+2*36e5)return null;
-  for(const d of [1,-1]){const lvl=d>0?ib.h:ib.l;if(!(d>0?b.c>lvl&&p.c<=lvl:b.c<lvl&&p.c>=lvl))continue;const sl=d>0?ib.l:ib.h,risk=Math.abs(b.c-sl);if(risk<=0)return null;
-    return rr(d,b,sl,risk,S.tp1,S.tp2,'H',[`The last 1-hour candle (${ib.l.toFixed(2)} – ${ib.h.toFixed(2)}) sat inside the one before it`,`5-minute close ${d>0?'above':'below'} it`,`Stop on the other side, targets ${S.tp1}R and ${S.tp2}R`])}
-  return null}
-/* ---------- I: 4-hour high/low breakout with the 1H trend ---------- */
-function sigI(ctx,i){const S=SG().I,b=ctx.b[i],atr=ctx.atr[i],n=S.look;if(i<n+2||!atr||!inWin('L',b.t,S.start,S.end))return null;const tr=trendAt(ctx,i);if(!tr)return null;
-  let hi=-Infinity,lo=Infinity;for(let j=i-n;j<i;j++){hi=Math.max(hi,ctx.b[j].h);lo=Math.min(lo,ctx.b[j].l)}const p=ctx.b[i-1];
-  const ok=tr>0?b.c>hi&&p.c<=hi:b.c<lo&&p.c>=lo;if(!ok)return null;const risk=S.atrStop*atr;
-  return rr(tr,b,b.c-tr*risk,risk,S.tp1,S.tp2,'I',[`Closed ${tr>0?'above the 4-hour high':'below the 4-hour low'} (${(tr>0?hi:lo).toFixed(2)})`,`1H trend agrees (${tr>0?'up':'down'})`,`Stop ${S.atrStop}× ATR, targets ${S.tp1}R and ${S.tp2}R`])}
-/* ---------- J: London close reversal ---------- */
-function sigJ(ctx,i){const S=SG().J,b=ctx.b[i],p=ctx.b[i-1],atr=ctx.atr[i];if(!atr||!inWin('L',b.t,S.start,S.end))return null;const s=ctx.lo[ctx.td[i]];if(!s||ctx.sH[i]==null)return null;
-  const mv=b.c-s.o;if(Math.abs(mv)<S.minMoveAtr*atr)return null;const d=mv>0?-1:1;
-  if(!(d<0?b.c<b.o&&b.c<p.l:b.c>b.o&&b.c>p.h))return null;let sl=d<0?ctx.sH[i]+S.slBuf:ctx.sL[i]-S.slBuf,risk=Math.abs(b.c-sl);if(risk>S.slMaxAtr*atr)return null;if(risk<S.slMinAtr*atr){risk=S.slMinAtr*atr;sl=b.c-d*risk}
-  return rr(d,b,sl,risk,S.tp1,S.tp2,'J',[`Gold moved ${mv>0?'+':''}${mv.toFixed(1)} since the London open (${(Math.abs(mv)/atr).toFixed(0)}× ATR)`,`First ${d<0?'bearish':'bullish'} reversal candle near the London close`,`Stop beyond the session ${d<0?'high':'low'}, targets ${S.tp1}R and ${S.tp2}R`])}
-/* ---------- K: Bollinger squeeze breakout ---------- */
-function sigK(ctx,i){const S=SG().K,b=ctx.b[i],p=ctx.b[i-1],atr=ctx.atr[i],B=ctx.bb;if(!atr||B.m[i]==null||B.m[i-1]==null||!inWin('L',b.t,S.start,S.end))return null;
-  const avg=ctx.bwAvg[i-1];if(avg==null)return null;let sq=Infinity;for(let j=i-6;j<i;j++)if(ctx.bw[j]!=null)sq=Math.min(sq,ctx.bw[j]);if(!(sq<=S.sq*avg))return null;
-  for(const d of [1,-1]){const ok=d>0?b.c>B.u[i]&&p.c<=B.u[i-1]:b.c<B.l[i]&&p.c>=B.l[i-1];if(!ok)continue;
-    let sl=B.m[i],risk=Math.abs(b.c-sl);if(risk>S.slMaxAtr*atr)return null;if(risk<S.slMinAtr*atr){risk=S.slMinAtr*atr;sl=b.c-d*risk}
-    return rr(d,b,sl,risk,S.tp1,S.tp2,'K',[`Bands squeezed to ${Math.round(sq/avg*100)}% of their usual width`,`Closed ${d>0?'above the upper':'below the lower'} band`,`Stop at the middle band, targets ${S.tp1}R and ${S.tp2}R`])}
-  return null}
-/* ---------- L: fair value gap retest with the 1H trend ---------- */
-function sigL(ctx,i){const S=SG().L,b=ctx.b[i],atr=ctx.atr[i];if(i<S.maxAge+4||!atr||!inWin('L',b.t,S.start,S.end))return null;const d=trendAt(ctx,i);if(!d)return null;
-  if(!(d>0?b.c>b.o:b.c<b.o))return null;
-  for(let j=i-2;j>=i-S.maxAge;j--){const a=ctx.b[j-2],c=ctx.b[j];const top=d>0?c.l:c.h,bot=d>0?a.h:a.l;/* top = near edge price returns to first, bot = far edge. Bullish gap: candle j low above candle j-2 high */
-    const gap=d>0?c.l-a.h:a.l-c.h;if(gap<S.minGap*(ctx.atr[j]||atr))continue;
-    let fresh=true;for(let q=j+1;q<i;q++){const x=ctx.b[q];if(d>0?x.l<=top:x.h>=top){fresh=false;break}}if(!fresh)break;
-    const touch=d>0?b.l<=top&&b.l>bot&&b.c>top:b.h>=top&&b.h<bot&&b.c<top;if(!touch)return null;
-    let sl=d>0?bot-0.2:bot+0.2,risk=Math.abs(b.c-sl);if(risk>S.slMaxAtr*atr)return null;if(risk<S.slMinAtr*atr){risk=S.slMinAtr*atr;sl=b.c-d*risk}
-    return rr(d,b,sl,risk,S.tp1,S.tp2,'L',[`${d>0?'Bullish':'Bearish'} fair value gap ${Math.min(top,bot).toFixed(2)} – ${Math.max(top,bot).toFixed(2)} from ${Math.round((i-j)*5)} min ago`,`First dip back into it held, with the 1H trend ${d>0?'up':'down'}`,`Stop beyond the gap, targets ${S.tp1}R and ${S.tp2}R`])}
-  return null}
-Object.assign(STRAT.A,{fn:sigA});Object.assign(STRAT.G,{fn:sigG});Object.assign(STRAT.H,{fn:sigH});Object.assign(STRAT.I,{fn:sigI});Object.assign(STRAT.J,{fn:sigJ});Object.assign(STRAT.K,{fn:sigK});Object.assign(STRAT.L,{fn:sigL});
+Object.assign(STRAT.A,{fn:sigA});Object.assign(STRAT.G,{fn:sigG});
 /* which strategy may fire on bar i, given today's earlier signals (shared by live and backtest so both behave the same) */
 /* run one strategy on bar i and reject stops too tight to trade (spread would eat them) */
 function pickSig(id,ctx,i){const s=STRAT[id].fn(ctx,i);return s&&Math.abs(s.entry-s.sl)>=(SG().minStop||0)?s:null}
@@ -2603,14 +2567,7 @@ function watchHTML(){const S=SG(),now=Date.now(),lh=mH('L',now),live=SORDER.filt
     line.A=lh<7&&!fxClosed(new Date())?`Building today's Asian range${r?`: ${rTxt}`:''} so far. Sweep window opens <b>${hm(mt('L',S.A.start))}</b> your time.`
       :win('A','L',S.A.start,S.A.end,r?`Watching for a sweep of <b class="mono">${px2(r.h)}</b> or <b class="mono">${px2(r.l)}</b>${r.h-r.l<S.A.minR?' (range too narrow)':r.h-r.l>S.A.maxR?' (range too wide)':''}.`:'No Asian range today.');
     line.G=win('G','L',S.G.start,S.G.end,`Bands <b class="mono">${px2(ctx.bb.l[i])} – ${px2(ctx.bb.u[i])}</b> · ${trS}.`);
-    const k=ctx.hi[i],ib=ctx.h1[k],mb=ctx.h1[k-1],inside=ib&&mb&&ib.h<=mb.h&&ib.l>=mb.l;
-    line.H=win('H','L',S.H.start,S.H.end,inside?`Last 1-hour candle is an inside bar: waiting for a close above <b class="mono">${px2(ib.h)}</b> or below <b class="mono">${px2(ib.l)}</b>.`:'No inside bar on the last 1-hour candle.');
-    let hi=-Infinity,lo=Infinity;for(let j=Math.max(0,i-S.I.look);j<i;j++){hi=Math.max(hi,ctx.b[j].h);lo=Math.min(lo,ctx.b[j].l)}
-    line.I=win('I','L',S.I.start,S.I.end,`${trS}${tr>0?` · waiting for a close above <b class="mono">${px2(hi)}</b>.`:tr<0?` · waiting for a close below <b class="mono">${px2(lo)}</b>.`:' · no trades until a trend forms.'}`);
-    const so=ctx.lo[dk],mv=so?FEED.px!=null?FEED.px-so.o:ctx.b[i].c-so.o:null,need=S.J.minMoveAtr*(ctx.atr[i]||0);
-    line.J=win('J','L',S.J.start,S.J.end,so?`Move since the London open: <b class="mono">${mv>0?'+':''}${mv.toFixed(1)}</b> (needs ±${need.toFixed(1)}). ${Math.abs(mv)>=need?'Big enough: watching for a reversal candle.':'Not stretched enough to fade.'}`:'London session not started.');
-    const av=ctx.bwAvg[i],w=ctx.bw[i];line.K=win('K','L',S.K.start,S.K.end,av&&w?`Band width is <b class="mono">${Math.round(w/av*100)}%</b> of normal${w<=S.K.sq*av?': squeezed, waiting for a close outside the bands.':` (needs under ${Math.round(S.K.sq*100)}%).`}`:'Warming up.');
-    line.L=win('L','L',S.L.start,S.L.end,`${trS}${tr?` · waiting for a fresh ${tr>0?'bullish':'bearish'} gap and its first retest.`:' · no trades until a trend forms.'}`)}
+}
   else{const m=LIVE.err?`<span class="neg">${esc(LIVE.err)}</span>`:'<span class="spin dk"></span> Loading recent candles…';live.forEach(k=>line[k]=m)}
   return `<div class="watch">${live.map(k=>`<div><span class="wt" style="--c:${STRAT[k].col}">${k}</span><div><b>${STRAT[k].name}</b><p>${line[k]}</p></div></div>`).join('')}</div>`}
 function sigCard(s){const L=s.dir==='long',risk=Math.abs(s.entry-s.sl),lots=lotsFor(s.entry,s.sl),r=x=>Math.abs(x-s.entry)/risk,skip=ui.skipping===s.id;
@@ -2756,12 +2713,7 @@ function sigScore(v){const bt=(()=>{try{return JSON.parse(localStorage.getItem('
 /* ---------- rules ---------- */
 const HR=(z,w)=>[w==='start'?'start':'end',`${w==='start'?'Window start':'Window end'} (${ZN[z]} h)`,1,z];
 const RULEF={A:[HR('L','start'),HR('L','end'),['minR','Min range $',.5],['maxR','Max range $',1],['buf','Sweep beyond by $',.05],['slBuf','Stop beyond wick $',.1],['minRR','Min reward:risk to TP2',.1]],
-  G:[['len','Band length (bars)',1],['mult','Band width (std dev)',.1],['rsiLo','RSI stretch (buy at or below)',1],HR('L','start'),HR('L','end'),['minTp1R','Min Target 1 (R)',.1],['slMinAtr','Min stop × ATR',.1],['slMaxAtr','Max stop × ATR',.1],['cooldown','Cooldown (bars)',1]],
-  H:[HR('L','start'),HR('L','end'),['minR','Min inside bar $',.5],['maxR','Max inside bar $',1],['tp1','Target 1 (R)',.1],['tp2','Target 2 (R)',.1],['cooldown','Cooldown (bars)',1]],
-  I:[['look','Breakout lookback (5m bars)',1],['atrStop','Stop × ATR',.1],HR('L','start'),HR('L','end'),['tp1','Target 1 (R)',.1],['tp2','Target 2 (R)',.1],['cooldown','Cooldown (bars)',1]],
-  J:[HR('L','start'),HR('L','end'),['minMoveAtr','Min move since open × ATR',.5],['slBuf','Stop beyond extreme $',.1],['slMinAtr','Min stop × ATR',.1],['slMaxAtr','Max stop × ATR',.1],['tp1','Target 1 (R)',.1],['tp2','Target 2 (R)',.1]],
-  K:[['sq','Squeeze: width below × average',.05],['avgLen','Average over (bars)',10],HR('L','start'),HR('L','end'),['slMinAtr','Min stop × ATR',.1],['slMaxAtr','Max stop × ATR',.1],['tp1','Target 1 (R)',.1],['tp2','Target 2 (R)',.1],['cooldown','Cooldown (bars)',1]],
-  L:[['minGap','Min gap × ATR',.05],['maxAge','Gap valid for (bars)',1],HR('L','start'),HR('L','end'),['slMinAtr','Min stop × ATR',.1],['slMaxAtr','Max stop × ATR',.1],['tp1','Target 1 (R)',.1],['tp2','Target 2 (R)',.1],['cooldown','Cooldown (bars)',1]]};
+  G:[['len','Band length (bars)',1],['mult','Band width (std dev)',.1],['rsiLo','RSI stretch (buy at or below)',1],HR('L','start'),HR('L','end'),['minTp1R','Min Target 1 (R)',.1],['slMinAtr','Min stop × ATR',.1],['slMaxAtr','Max stop × ATR',.1],['cooldown','Cooldown (bars)',1]]};
 function sigRules(v){const S=SG(),f=(id,lab,val,step,suf)=>`<label>${lab}<input data-rule="${id}" type="number" step="${step||'any'}" class="mono" value="${val}">${suf?`<em class="dim" style="text-transform:none;letter-spacing:0;font-weight:500">${suf}</em>`:''}</label>`;
   const card=k=>`<div class="card"><h3><span><span class="rdot" style="background:${STRAT[k].col}"></span>${STRAT[k].name}</span> <label class="sw"><input type="checkbox" data-rule="${k}.on" ${S[k].on?'checked':''}> Live alerts</label></h3><p class="hint" style="margin-top:-4px">${esc(STRAT[k].desc)}</p>
     <div class="form">${RULEF[k].map(([p,l,st,z])=>f(`${k}.${p}`,l,S[k][p],st,z?`= ${hm(mt(z,S[k][p]))} your time today`:'')).join('')}</div></div>`;
@@ -2778,7 +2730,7 @@ document.addEventListener('click',e=>{if(e.target.closest('[data-rsave]')){const
   if(e.target.closest('[data-rreset]')&&confirm('Reset all strategy rules to defaults?')){const keep={on:SG().on,sound:SG().sound,notify:SG().notify};state.settings.sig=Object.assign(JSON.parse(JSON.stringify(SIG_DEF)),keep);save();render(false);toast('Rules reset')}});
 
 /* ======================= v3.0: Backtester ======================= */
-ui.bt={period:'6M',A:true,G:true,H:false,I:false,J:false,K:false,L:false,hz:'local',partial:null,guard:true,news:false,spread:null,risk:null,busy:false,msg:'',prog:0,res:null,sel:null};
+ui.bt={period:'6M',A:true,G:true,hz:'local',partial:null,guard:true,news:false,spread:null,risk:null,busy:false,msg:'',prog:0,res:null,sel:null};
 const hist={p:null,open(){return this.p||(this.p=new Promise((res,rej)=>{const r=indexedDB.open('nm-hist',1);r.onupgradeneeded=()=>r.result.createObjectStore('bars');r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)}))},
   async get(k){const db=await this.open();return new Promise(res=>{const q=db.transaction('bars').objectStore('bars').get(k);q.onsuccess=()=>res(q.result||null);q.onerror=()=>res(null)})},
   async set(k,v){const db=await this.open();return new Promise(res=>{const t=db.transaction('bars','readwrite');t.objectStore('bars').put(v,k);t.oncomplete=()=>res();t.onerror=()=>res()})}};
@@ -2793,7 +2745,7 @@ async function btFetch(months,prog){let cache=await hist.get('XAU5')||{bars:[]};
   for(let k=0;bars[0].t>from&&k<15;k++){prog(`Downloading older candles… back to ${fmtD(new Date(bars[0].t),true)}`);const pg=await page(fmtUTC(bars[0].t-6e4));if(!pg.length)break;merge(pg)}
   await hist.set('XAU5',{bars,at:Date.now()});return bars.filter(b=>b.t>=from-3*864e5)}
 async function btRun(){const B=ui.bt;if(B.busy)return;if(!tdKey())return toast('Turn on Live mode first (Markets → Tools)');
-  const ids=SORDER.filter(k=>B[k]);if(!ids.length)return toast('Pick at least one strategy');B.busy=true;B.msg='Starting…';B.res=null;B.board=null;render(false);
+  const ids=SORDER.filter(k=>B[k]);if(!ids.length)return toast('Pick at least one strategy');B.busy=true;B.msg='Starting…';B.res=null;B.board=null;B.robust=null;render(false);
   const prog=m=>{B.msg=m;const el=$('#btMsg');if(el)el.textContent=m};
   try{const bars=cleanBars(await btFetch(BT_MONTHS[B.period],prog));prog(`Simulating ${bars.length.toLocaleString()} candles × ${SORDER.length} strategies…`);await sleep(30);
     const opt={partial:B.partial??SG().partial,guard:B.guard,news:B.news,spread:B.spread??SG().spread},risk=B.risk??(+state.settings.riskPct||1);
@@ -2802,16 +2754,29 @@ async function btRun(){const B=ui.bt;if(B.busy)return;if(!tdKey())return toast('
     B.res=btStats(trades,risk,inP);B.res.ids=ids;B.res.opt={...opt,risk,period:B.period};B.bars=bars;
     B.board=SORDER.map(k=>{const T=runBacktest(bars,{...opt,strats:[k]},ctx).filter(t=>t.t>=from),st=btStats(T,risk,inP,true);return {k,...st}});
     const q=r=>r.n>=15?1:0;B.board.sort((a,b)=>q(b)-q(a)||b.exp-a.exp);
+    B.robust=await btRobust(bars,opt,risk,from,inP,prog);
     try{localStorage.setItem('nm-bt-last',JSON.stringify({at:Date.now(),period:B.period,by:Object.fromEntries(B.board.map(r=>[r.k,{n:r.n,exp:r.exp}]))}))}catch(e){}
     B.msg='';toast(`Backtest done: ${trades.length} trades · ${SORDER.length} strategies ranked`)}
   catch(e){B.msg='Error: '+e.message}finally{B.busy=false;render(false)}}
+/* robustness: re-run each strategy with its two key settings nudged up and down (3 × 3 grid) */
+const ROB={A:{x:['slBuf','Stop beyond wick $',0.25,0.1],y:['minRR','Min reward:risk',0.5,0.5]},G:{x:['rsiLo','RSI stretch level',5,5],y:['mult','Band width (std dev)',0.2,1]}};
+async function btRobust(bars,opt,risk,from,inP,prog){const out={},S=SG();
+  for(const k of SORDER){const g=ROB[k];if(!g)continue;const P=S[k],bx=P[g.x[0]],by=P[g.y[0]],xs=[-1,0,1].map(d=>+Math.max(g.x[3],bx+d*g.x[2]).toFixed(2)),ys=[-1,0,1].map(d=>+Math.max(g.y[3],by+d*g.y[2]).toFixed(2));
+    const cells=[];let c=0;
+    for(const yv of ys)for(const xv of xs){prog(`Robustness check: ${STRAT[k].short} ${++c}/9…`);await sleep(0);
+      const ox=P[g.x[0]],oy=P[g.y[0]];P[g.x[0]]=xv;P[g.y[0]]=yv;
+      try{const T=runBacktest(bars,{...opt,strats:[k]},buildCtx(bars)).filter(t=>t.t>=from),st=btStats(T,risk,inP,true);cells.push({x:xv,y:yv,n:st.n,exp:st.exp,net:st.netR,base:xv===bx&&yv===by})}
+      finally{P[g.x[0]]=ox;P[g.y[0]]=oy}}
+    const good=cells.filter(c=>c.n>=10&&c.exp>0).length;out[k]={xs,ys,cells,good,xl:g.x[1],yl:g.y[1],v:good>=7?['Robust','pos']:good>=4?['Sensitive','gold']:['Fragile','neg']}}
+  return out}
 function verdict(r){return r.n<15?['Too few trades','dim']:r.exp>=0.15&&r.pf>=1.3?['Promising','pos']:r.exp>0?['Marginal','gold']:['Losing','neg']}
 function btStats(T,risk,bars,light){const start=+state.settings.balance||10000;let eq=start,peak=start,dd=0,rc=0,rpk=0,rdd=0;const curve=[start],rcurve=[0];
   for(const t of T){eq*=1+risk/100*t.R;rc+=t.R;curve.push(eq);rcurve.push(rc);peak=Math.max(peak,eq);dd=Math.max(dd,(peak-eq)/peak);rpk=Math.max(rpk,rc);rdd=Math.max(rdd,rpk-rc)}
   const w=T.filter(t=>t.R>0),l=T.filter(t=>t.R<=0),gw=w.reduce((a,t)=>a+t.R,0),gl=-l.reduce((a,t)=>a+t.R,0);
   let cw=0,cl=0,mcw=0,mcl=0;T.forEach(t=>{if(t.R>0){cw++;cl=0}else{cl++;cw=0}mcw=Math.max(mcw,cw);mcl=Math.max(mcl,cl)});
+  const top=T.map(t=>t.R).sort((a,b)=>b-a),t3=top.slice(0,3).reduce((a,v)=>a+v,0),n3=Math.max(0,T.length-3);
   const weeks=bars.length?Math.max(1,(bars[bars.length-1].t-bars[0].t)/(7*864e5)):1;
-  const base={T,n:T.length,win:T.length?w.length/T.length:0,pf:gl?gw/gl:(gw?Infinity:null),exp:T.length?(gw-gl)/T.length:0,netR:gw-gl,ret:(eq/start-1)*100,dd:dd*100,rdd,mcw,mcl,curve,rcurve,eq,start,risk,perWk:T.length/weeks,
+  const base={T,n:T.length,win:T.length?w.length/T.length:0,pf:gl?gw/gl:(gw?Infinity:null),exp:T.length?(gw-gl)/T.length:0,netR:gw-gl,ret:(eq/start-1)*100,dd:dd*100,rdd,mcw,mcl,curve,rcurve,eq,start,risk,perWk:T.length/weeks,net3:(gw-gl)-t3,exp3:n3?((gw-gl)-t3)/n3:0,
     from:bars.length?bars[0].t:null,to:bars.length?bars[bars.length-1].t:null};if(light)return base;
   const g=(fn,order)=>{const m=new Map();T.forEach(t=>{const k=fn(t),x=m.get(k)||{k,n:0,w:0,R:0};x.n++;if(t.R>0)x.w++;x.R+=t.R;m.set(k,x)});const a=[...m.values()];return order?a.sort((p,q)=>order.indexOf(p.k)-order.indexOf(q.k)):a.sort((p,q)=>q.R-p.R)};
   const hrs=[...Array(24).keys()].map(h=>String(h).padStart(2,'0')+':00');
@@ -2831,10 +2796,10 @@ function sigBacktest(v){const B=ui.bt,S=SG(),R=B.res;if(B.spread==null)B.spread=
       <div class="bt-in"><label class="fl" style="margin:0">Risk %<input data-btn="risk" type="number" step="0.1" class="mono" value="${B.risk}"></label><label class="fl" style="margin:0">Spread $<input data-btn="spread" type="number" step="0.05" class="mono" value="${B.spread}"></label></div></div>
     <div class="row" style="margin-top:14px"><button class="btn primary" data-btrun ${B.busy?'disabled':''}>${B.busy?'<span class="spin"></span> Running…':'▶ Run backtest'}</button><span class="dim mono" id="btMsg" style="font-size:12px">${esc(B.msg)}</span></div>
     <p class="hint" style="margin-bottom:0">Each download page is 5,000 candles (about 17 days) and uses 1 Twelve Data credit. Candles are cached on this device, so later runs only fetch what's new. The news filter only applies where calendar data exists (the last few weeks). Stops are assumed to fill before targets inside the same candle, which is the conservative choice. Every strategy is also tested on its own for the leaderboard. Session times follow London and New York clocks (daylight saving included), so results are the same whatever time zone your device is in.</p></div>
-  ${B.board?btBoard(B.board):''}${R?btResults(R):B.busy?'<div class="card" style="margin-top:12px"><div class="skel" style="height:320px"></div></div>':''}`;
+  ${B.board?btBoard(B.board):''}${B.robust?btRobustHTML(B.robust):''}${R?btResults(R):B.busy?'<div class="card" style="margin-top:12px"><div class="skel" style="height:320px"></div></div>':''}`;
   if(R){const cv=$('#btEq');if(cv)drawEquity(cv,R.curve.map((x,i)=>({v:x,t:i?fmtD(new Date(R.T[i-1].t)):'Start',trade:null,dd:0})),-1);if(R.sel!=null)btDrawTrade()}}
 function btResults(R){const pf=R.pf==null?'—':R.pf===Infinity?'∞':R.pf.toFixed(2);
-  return `<div class="sec"><i>02</i>Combined results · ${R.ids.map(k=>STRAT[k].short).join(' + ')} · ${R.from?fmtD(new Date(R.from),true):''} – ${R.to?fmtD(new Date(R.to),true):''}</div>
+  return `<div class="sec"><i>03</i>Combined results · ${R.ids.map(k=>STRAT[k].short).join(' + ')} · ${R.from?fmtD(new Date(R.from),true):''} – ${R.to?fmtD(new Date(R.to),true):''}</div>
   <div class="grid kpis">${kpi('Trades',R.n,'',`${R.by.strat.map(s=>`${s.k} ${s.n}`).join(' · ')}`)}${kpi('Win rate',pct(R.win,1),'',`streaks ${R.mcw}W / ${R.mcl}L`)}
     ${kpi('Profit factor',pf,R.pf>=1?'pos':'neg','gross win ÷ gross loss')}${kpi('Expectancy',fx(R.exp,2)+'R',cls(R.exp),'average per trade')}
     ${kpi('Net result',fx(R.netR,1)+'R',cls(R.netR),`${fx(R.ret,1)}% at ${R.risk}% risk`)}${kpi('Max drawdown',fx(-R.dd,1)+'%','neg',`${R.rdd.toFixed(1)}R peak to trough`)}
@@ -2842,7 +2807,7 @@ function btResults(R){const pf=R.pf==null?'—':R.pf===Infinity?'∞':R.pf.toFix
   <div class="card" style="margin-top:12px"><h3>Equity curve <em>compounded at ${R.risk}% risk per trade</em></h3><div class="chart"><canvas id="btEq"></canvas><div class="tip" id="tip"></div></div></div>
   <div class="grid g3" style="margin-top:12px">${rBreak('By strategy',R.by.strat)}${rBreak('By exit',R.by.exit,'how trades ended')}${rBreak('By direction',R.by.dir)}</div>
   <div class="grid g3" style="margin-top:12px">${rBreak('By entry hour',R.by.hour[ui.bt.hz].filter(h=>h.n),`<span class="seg mini">${Object.entries(HZ).map(([k,l])=>`<button type="button" data-bthz="${k}" class="${ui.bt.hz===k?'on':''}">${l}</button>`).join('')}</span>`)}${rBreak('By weekday',R.by.dow,'trading day · win% · R')}${rBreak('By month',R.by.month)}</div>
-  <div class="sec"><i>03</i>Trades</div>
+  <div class="sec"><i>04</i>Trades</div>
   ${R.sel!=null?`<div class="card" style="margin-bottom:12px"><h3>Trade ${R.sel+1} <em><button class="btn sm ghost" data-btsel="-1">✕ close</button></em></h3><div class="chart lgc"><canvas id="btTrade"></canvas></div></div>`:''}
   <div class="card" style="padding:0"><div class="tablewrap" style="border:0;max-height:520px;overflow:auto"><table class="slog"><thead><tr><th>#</th><th>Date</th><th>Strategy</th><th>Side</th><th class="num">Entry</th><th class="num">Stop</th><th class="num">TP2</th><th>Exit</th><th class="num">R</th></tr></thead><tbody>
     ${R.T.map((t,i)=>({t,i})).reverse().slice(0,400).map(({t,i})=>`<tr class="click ${R.sel===i?'on':''}" data-btsel="${i}"><td class="dim mono">${i+1}</td><td class="mono">${fmtDate(new Date(t.t))}</td><td>${STRAT[t.strat].short}</td><td><span class="side ${t.dir}">${t.dir==='long'?'BUY':'SELL'}</span></td>
@@ -2851,13 +2816,19 @@ function btResults(R){const pf=R.pf==null?'—':R.pf===Infinity?'∞':R.pf.toFix
   <p class="hint">Tap a trade to see it on the chart. Backtests on past data can look better than live results. Forward-test the signals for a few weeks (see Scorecard) before trusting them with real money.</p>`}
 function btBoard(rows){const B=ui.bt,mx=Math.max(.05,...rows.map(r=>Math.abs(r.exp)));
   return `<div class="sec"><i>01</i>Strategy leaderboard · each strategy run on its own</div>
-  <div class="card" style="padding:0"><div class="tablewrap" style="border:0"><table class="slog board"><thead><tr><th>#</th><th>Strategy</th><th class="num">Trades</th><th class="num">/ week</th><th class="num">Win %</th><th class="num">PF</th><th>Expectancy</th><th class="num">Net R</th><th class="num">Max DD</th><th>Verdict</th><th></th></tr></thead><tbody>
+  <div class="card" style="padding:0"><div class="tablewrap" style="border:0"><table class="slog board"><thead><tr><th>#</th><th>Strategy</th><th class="num">Trades</th><th class="num">/ week</th><th class="num">Win %</th><th class="num">PF</th><th>Expectancy</th><th class="num">Net R</th><th class="num">Max DD</th><th class="num" title="Average and net R after removing the 3 best trades">Without best 3</th><th>Verdict</th><th></th></tr></thead><tbody>
   ${rows.map((r,i)=>{const [v,c]=verdict(r),solo=SORDER.filter(k=>B[k]).join()===r.k;return `<tr><td class="dim mono">${i+1}</td><td><div class="bstrat"><i class="sdot" style="background:${STRAT[r.k].col}"></i><div><b>${STRAT[r.k].name}</b><span class="dim">${esc(STRAT[r.k].desc)}</span></div></div></td>
     <td class="num mono">${r.n}</td><td class="num mono">${r.perWk.toFixed(1)}</td><td class="num mono">${r.n?pct(r.win,0):'—'}</td><td class="num mono ${r.pf>=1?'pos':r.pf!=null?'neg':''}">${r.pf==null?'—':r.pf===Infinity?'∞':r.pf.toFixed(2)}</td>
     <td><div class="expbar"><b class="mono ${cls(r.exp)}">${fx(r.exp,2)}R</b><i><span class="${r.exp>=0?'pos':'neg'}" style="width:${Math.abs(r.exp)/mx*50}%;${r.exp>=0?'left:50%':'right:50%'}"></span></i></div></td>
-    <td class="num mono ${cls(r.netR)}">${fx(r.netR,1)}</td><td class="num mono neg">${r.n?'-'+r.rdd.toFixed(1)+'R':'—'}</td><td><span class="verd ${c}">${v}</span></td>
+    <td class="num mono ${cls(r.netR)}">${fx(r.netR,1)}</td><td class="num mono neg">${r.n?'-'+r.rdd.toFixed(1)+'R':'—'}</td><td class="num mono">${r.n>3?`<span class="${cls(r.exp3)}">${fx(r.exp3,2)}R</span> <span class="dim">(${fx(r.net3,1)})</span>`:'—'}</td><td><span class="verd ${c}">${v}</span></td>
     <td><button class="btn sm ${solo?'':'ghost'}" data-btonly="${r.k}" ${solo||B.busy?'disabled':''}>${solo?'Showing':'Details'}</button></td></tr>`}).join('')}</tbody></table></div></div>
-  <p class="hint">Ranked by expectancy (average R per trade). Strategies with fewer than 15 trades go to the bottom because the sample is too small to judge. "Promising" means at least +0.15R per trade and a profit factor of 1.3 or better. Use <b>Details</b> to see one strategy's full breakdown, or tick several above to test them together.</p>`}
+  <p class="hint">Ranked by expectancy (average R per trade). Strategies with fewer than 15 trades go to the bottom because the sample is too small to judge. "Promising" means at least +0.15R per trade and a profit factor of 1.3 or better. <b>Without best 3</b> removes each strategy's three biggest winners: if it's still positive, the edge doesn't depend on a few lucky trades. Use <b>Details</b> to see one strategy's full breakdown, or tick several above to test them together.</p>`}
+function btRobustHTML(Rb){const ks=Object.keys(Rb);if(!ks.length)return '';const mx=Math.max(.05,...ks.flatMap(k=>Rb[k].cells.map(c=>Math.abs(c.exp))));
+  const col=e=>{const a=Math.min(1,Math.abs(e)/mx);return e>=0?`rgba(14,159,110,${.12+a*.5})`:`rgba(224,65,74,${.12+a*.5})`};
+  return `<div class="sec"><i>02</i>Robustness check · same strategy, nearby settings</div><div class="grid g2e">${ks.map(k=>{const r=Rb[k];return `<div class="card rob"><h3><span><span class="rdot" style="background:${STRAT[k].col}"></span>${STRAT[k].name}</span><span class="verd ${r.v[1]}">${r.v[0]} · ${r.good}/9 profitable</span></h3>
+    <p class="dim robax">Rows: ${esc(r.yl)} · Columns: ${esc(r.xl)}</p><table class="robg"><thead><tr><th></th>${r.xs.map(x=>`<th class="mono">${x}</th>`).join('')}</tr></thead><tbody>
+    ${r.ys.map(y=>`<tr><th class="mono">${y}</th>${r.xs.map(x=>{const c=r.cells.find(c=>c.x===x&&c.y===y);return `<td class="${c.base?'base':''}" style="background:${col(c.exp)}"><b class="mono">${fx(c.exp,2)}R</b><span class="dim">${c.n} trades · ${fx(c.net,1)}R</span></td>`}).join('')}</tr>`).join('')}</tbody></table></div>`}).join('')}</div>
+  <p class="hint">Each square is the same strategy re-tested with its two key settings nudged up or down. The outlined square is your current setting. Mostly green means the edge holds across nearby settings (Robust, 7+ of 9). Green only around your setting means it may be fitted to this period (Fragile, 3 or fewer).</p>`}
 function btDrawTrade(){const R=ui.bt.res,B=ui.bt,cv=$('#btTrade');if(!cv||R.sel==null||!B.bars)return;const t=R.T[R.sel],bars=B.bars,i0=bars.findIndex(b=>b.t===t.bar);if(i0<0)return;
   const j=bars.findIndex(b=>b.t>=t.exitT),a=Math.max(0,i0-48),b=Math.min(bars.length,(j>0?j:i0+30)+12),win=bars.slice(a,b),ema=emaArr(bars.slice(Math.max(0,a-60),b).map(x=>x.c),CH_EMA).slice(-win.length);
   drawCandles(cv,win,{ema,levels:[{y:t.sl,c:TH.red,t:'SL'},{y:t.entry,c:TH.text||TH.dim,t:'Entry'},{y:t.tp1,c:TH.green,t:'TP1'},{y:t.tp2,c:TH.green,t:'TP2'}],marks:[{i:i0-a,dir:t.dir}]})}
@@ -2936,20 +2907,23 @@ function buildBtPDF(lib,R,board){
   /* ---------------- PAGE 2: leaderboard + strategy rules ---------------- */
   doc.addPage();header(2);y=27;sec('Strategy leaderboard',M,y,'each strategy run on its own over the same candles, same settings',W-M);
   const vcol={pos:C.green,gold:C.gold,neg:C.red,dim:C.dim};
-  table(M,y+6,[{h:'#',w:7,f:(r)=>[String(board.indexOf(r)+1),C.dim]},{h:'Strategy',w:48,n:34,f:r=>[STRAT[r.k].name,C.ink,'bold']},{h:'Trades',w:13,a:'r',f:r=>[String(r.n)]},{h:'/ wk',w:11,a:'r',f:r=>[r.perWk.toFixed(1)]},
+  table(M,y+6,[{h:'#',w:7,f:(r)=>[String(board.indexOf(r)+1),C.dim]},{h:'Strategy',w:45,n:32,f:r=>[STRAT[r.k].name,C.ink,'bold']},{h:'Trades',w:13,a:'r',f:r=>[String(r.n)]},{h:'/ wk',w:11,a:'r',f:r=>[r.perWk.toFixed(1)]},
     {h:'Win %',w:12,a:'r',f:r=>[r.n?pct(r.win,0):'-']},{h:'PF',w:11,a:'r',f:r=>[pfS(r.pf),r.pf>=1?C.green:C.red]},{h:'Exp.',w:14,a:'r',f:r=>[f2(r.exp)+'R',pc(r.exp),'bold']},{h:'Net R',w:14,a:'r',f:r=>[f2(r.netR,1),pc(r.netR)]},
-    {h:'Max DD',w:15,a:'r',f:r=>[r.n?'-'+r.rdd.toFixed(1)+'R':'-',C.red]},{h:'Verdict',w:37,a:'r',f:r=>{const [v,c]=verdict(r);return [v,vcol[c],'bold']}}],board,6.2);
+    {h:'Max DD',w:15,a:'r',f:r=>[r.n?'-'+r.rdd.toFixed(1)+'R':'-',C.red]},{h:'W/o best 3',w:18,a:'r',f:r=>[r.n>3?f2(r.exp3)+'R':'-',pc(r.exp3)]},{h:'Verdict',w:22,a:'r',f:r=>{const [v,c]=verdict(r);return [v,vcol[c],'bold']}}],board,6.2);
   y=y+6+1.6+board.length*6.2+6;F('normal',6.2);tc(C.mut);
-  T('Ranked by expectancy (average R per trade). Fewer than 15 trades = sample too small to judge. Promising = at least +0.15R per trade and a profit factor of 1.3 or better.',M,y,{maxWidth:CW});y+=9;
+  T('Ranked by expectancy (average R per trade). Fewer than 15 trades = sample too small to judge. Promising = at least +0.15R per trade and a profit factor of 1.3 or better. W/o best 3 = average R after removing the three biggest winners.',M,y,{maxWidth:CW});y+=10;
+  const Rb=ui.bt.robust||{},rk=Object.keys(Rb);
+  if(rk.length){sec('Robustness check',M,y,'same strategy re-tested with nearby settings · outlined = current',W-M);y+=6;const gw=(CW-8)/2;let yMax=y;
+    rk.forEach((k,ii)=>{const r=Rb[k],x0=M+ii*(gw+8);let yy=y;F('bold',7.2);tc(C.ink);T(STRAT[k].name,x0,yy+1);F('bold',6.4);tc(r.v[1]==='pos'?C.green:r.v[1]==='neg'?C.red:C.gold);T(`${r.v[0]} · ${r.good}/9 profitable`,x0+gw,yy+1,{align:'right'});yy+=4;
+      const lw=22,cw=(gw-lw)/3,ch=8.5;F('normal',5.6);tc(C.dim);T(clip(`Rows: ${r.yl} · Columns: ${r.xl}`,70),x0,yy+2);yy+=3;r.xs.forEach((x,j)=>{F('bold',6.2);tc(C.mut);T(String(x),x0+lw+cw*j+cw/2,yy+3,{align:'center'})});yy+=5;
+      r.ys.forEach(yv=>{F('bold',6.2);tc(C.mut);T(String(yv),x0+2,yy+ch/2+1.2);r.xs.forEach((xv,j)=>{const c=r.cells.find(c=>c.x===xv&&c.y===yv),cx=x0+lw+cw*j;
+        op(.18+Math.min(.5,Math.abs(c.exp)));fc(c.exp>=0?C.green:C.red);doc.rect(cx+.4,yy+.4,cw-.8,ch-.8,'F');op(1);if(c.base){dc(C.ink);doc.setLineWidth(.5);doc.rect(cx+.4,yy+.4,cw-.8,ch-.8,'S')}
+        F('bold',7);tc(C.ink);T(f2(c.exp)+'R',cx+cw/2,yy+3.9,{align:'center'});F('normal',5.4);tc(C.mut);T(`${c.n} tr · ${f2(c.net,1)}R`,cx+cw/2,yy+6.6,{align:'center'})});yy+=ch});
+      yMax=Math.max(yMax,yy)});y=yMax+8}
   sec('How each strategy trades',M,y);y+=6;
   const hhm=h=>`${Math.floor(h)}:${String(Math.round(h%1*60)).padStart(2,'0')}`;
   const rules={A:`Window ${S.A.start}:00–${S.A.end}:00 London. Asian range = 00:00–07:00 London, $${S.A.minR}–${S.A.maxR} wide. Stop $${S.A.slBuf} beyond the wick. Target 1 middle of range, Target 2 other side.`,
-    G:`Active ${S.G.start}:00–${S.G.end}:00 London. Close outside the ${S.G.len}-bar, ${S.G.mult} std-dev band with RSI ${S.G.rsiLo}/${100-S.G.rsiLo}, then back inside. Not against the 1H trend. Target 1 middle band, Target 2 far band.`,
-    H:`Active ${S.H.start}:00–${S.H.end}:00 London. Inside 1-hour candle $${S.H.minR}–${S.H.maxR} tall; first 5-minute close outside it within the next hour. Stop at the other side. Targets ${S.H.tp1}R and ${S.H.tp2}R.`,
-    I:`Active ${S.I.start}:00–${S.I.end}:00 London. Close beyond the ${S.I.look}-candle (4-hour) high or low with the 1H EMA ${S.htf} trend. Stop ${S.I.atrStop}x ATR. Targets ${S.I.tp1}R and ${S.I.tp2}R.`,
-    J:`Window ${hhm(S.J.start)}–${hhm(S.J.end)} London. Move since the 07:00 London open of at least ${S.J.minMoveAtr}x ATR, then a reversal candle. Stop beyond the session extreme (${S.J.slMinAtr}–${S.J.slMaxAtr}x ATR). Targets ${S.J.tp1}R and ${S.J.tp2}R.`,
-    K:`Active ${S.K.start}:00–${S.K.end}:00 London. Band width under ${Math.round(S.K.sq*100)}% of its ${S.K.avgLen}-candle average, then a close outside the band. Stop at the middle band (${S.K.slMinAtr}–${S.K.slMaxAtr}x ATR). Targets ${S.K.tp1}R and ${S.K.tp2}R.`,
-    L:`Active ${S.L.start}:00–${S.L.end}:00 London. 3-candle gap of at least ${S.L.minGap}x ATR with the 1H trend, first retest within ${S.L.maxAge*5} minutes. Stop beyond the gap. Targets ${S.L.tp1}R and ${S.L.tp2}R.`};
+    G:`Active ${S.G.start}:00–${S.G.end}:00 London. Close outside the ${S.G.len}-bar, ${S.G.mult} std-dev band with RSI ${S.G.rsiLo}/${100-S.G.rsiLo}, then back inside. Not against the 1H trend. Target 1 middle band, Target 2 far band.`};
   for(const k of SORDER){const d=STRAT[k];fc(hx(d.col));doc.circle(M+1.3,y-1,1.1,'F');F('bold',7.2);tc(C.ink);T(d.name,M+4,y);F('normal',6.4);tc(C.mut);
     const L1=doc.splitTextToSize(clean(d.desc),CW-4),L2=doc.splitTextToSize(clean(rules[k]),CW-4);doc.text(L1,M+4,y+3.6);tc(C.dim);doc.text(L2,M+4,y+3.6+L1.length*2.9);y+=5.6+(L1.length+L2.length)*2.9}
   y+=3;sec('Time handling',M,y);y+=5;F('normal',6.4);tc(C.mut);
