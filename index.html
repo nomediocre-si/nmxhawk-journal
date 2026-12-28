@@ -613,6 +613,18 @@ header{view-transition-name:nmhdr;position:sticky}
 @media(max-width:440px){.hwrap{gap:6px}.markets{flex:none}.mkt{padding:6px 8px;font-size:12.5px}#addBtn .lg{display:none}#addBtn{padding:7px 13px;font-size:16px;line-height:1}}
 @media(max-width:375px){.bmark{width:28px;height:28px}.mkt{padding:6px 7px;font-size:12px}.hwrap{gap:5px}}
 @media(max-width:340px){.hwrap{gap:4px;padding:0 6px}.mkt{padding:5px 5px;font-size:11px}.markets{padding:2px}#addBtn{padding:7px 10px}.cloudbtn,#themeBtn{padding:6px!important}}
+/* ---------- v5.3: ticker picker ---------- */
+.tkwrap{position:relative}
+.tkst{display:block;font-size:11.5px;line-height:1.4;margin-top:4px;min-height:0;color:var(--dim);font-weight:500;text-transform:none;letter-spacing:0}
+.tkst:empty{display:none}.tkst.ok{color:var(--green)}.tkst.ok span{color:var(--dim)}.tkst.warn{color:var(--gold)}
+.tkdd{position:absolute;left:0;right:0;top:calc(100% + 4px);z-index:20;background:var(--panel);border:1px solid var(--line2);border-radius:10px;box-shadow:0 18px 50px rgba(0,0,0,.45);max-height:320px;overflow:auto;padding:4px;min-width:min(340px,86vw)}
+.tki{display:grid;grid-template-columns:auto 1fr;grid-template-rows:auto auto;column-gap:10px;row-gap:1px;width:100%;text-align:left;background:none;border:0;border-radius:7px;padding:8px 10px;cursor:pointer;color:var(--text);font:inherit;text-transform:none;letter-spacing:0}
+.tki b{grid-row:1/3;align-self:center;font-size:13.5px;min-width:54px;color:var(--acc)}
+.tki .tkn{font-size:13px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tki em{font-style:normal;font-size:11px;color:var(--dim);font-weight:500}
+.tki.hi,.tki:hover{background:var(--panel3)}
+.tkme{font-style:normal;font-size:9.5px;font-weight:800;letter-spacing:.5px;text-transform:uppercase;color:var(--acc);background:rgba(var(--acc-rgb),.14);padding:1px 5px;border-radius:4px;margin-right:6px}
+.tkfoot{font-size:11.5px;color:var(--dim);padding:8px 10px}
 </style>
 </head>
 <body>
@@ -650,7 +662,7 @@ header{view-transition-name:nmhdr;position:sticky}
 <main id="app"></main>
 <nav class="bnav hide" id="bnav3" aria-label="Stocks and options sections"><button type="button" data-eqv="dashboard"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg><span>Home</span></button><button type="button" data-eqv="trading"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/></svg><span>Stocks</span></button><button type="button" data-eqv="portfolio"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12A9 9 0 1 1 12 3v9z"/><path d="M15 3.5A9 9 0 0 1 20.5 9H15z"/></svg><span>Portfolio</span></button><button type="button" data-eqv="options"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg><span>Options</span></button><button type="button" data-eqv="analytics"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M7 14l3-3 3 3 5-6"/></svg><span>Analytics</span></button><button type="button" data-eqv="settings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M2 12h3M19 12h3M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"/></svg><span>Settings</span></button></nav>
 <nav class="bnav" id="bnav" aria-label="Sections"><button type="button" data-view="dashboard"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7.5" height="9" rx="1.5"/><rect x="13.5" y="3" width="7.5" height="5.5" rx="1.5"/><rect x="13.5" y="11.5" width="7.5" height="9.5" rx="1.5"/><rect x="3" y="15" width="7.5" height="6" rx="1.5"/></svg><span>Home</span></button><button type="button" data-view="journal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z"/><path d="M5 17a3 3 0 0 1 3-3h11"/><path d="M9 8h6"/></svg><span>Journal</span></button><button type="button" data-view="analytics"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10"/><path d="M10 20V4"/><path d="M16 20v-7"/><path d="M21 20H3"/></svg><span>Analytics</span></button><button type="button" data-view="calendar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><span>Calendar</span></button><button type="button" data-view="lab"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6M10 3v6l-5.5 9.5A2 2 0 0 0 6.2 21h11.6a2 2 0 0 0 1.7-2.5L14 9V3"/><path d="M7.5 15h9"/></svg><span>Edge Lab</span><i class=nd></i></button><button type="button" data-view="settings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg><span>Settings</span></button></nav>
-<footer><span>Saved on this device. Sign in with ☁ to keep a copy in your cloud account.</span><span class="mono">NMxHawk Journal v5.2</span></footer>
+<footer><span>Saved on this device. Sign in with ☁ to keep a copy in your cloud account.</span><span class="mono">NMxHawk Journal v5.3</span></footer>
 
 <!-- log / edit modal -->
 <div class="modal" id="modal">
@@ -2685,6 +2697,57 @@ document.addEventListener('click',e=>{const m=e.target.classList&&e.target.class
 document.addEventListener('keydown',e=>{if(e.key!=='Escape')return;for(const id of ['shModal','bdgModal']){const m=$('#'+id);if(m&&m.classList.contains('open')){x52Close(id);e.stopImmediatePropagation();return}}},true);
 {const _r52=render;render=function(a){document.documentElement.dataset.desk=ui.market;_r52(a);deskPill();badgeSoon();if(ui.market==='eq'&&ui.eqv==='portfolio'){bhDraw();if(bhNeed(false).length)setTimeout(()=>bhFetch(false),400)}}}
 addEventListener('resize',()=>deskPill());document.documentElement.dataset.desk=ui.market;setTimeout(()=>{deskPill();badgeCheck()},300);
+
+/* ======================= v5.3: ticker picker ======================= */
+const REF={list:null,loading:null,map:null,online:new Map(),tmr:null,hi:-1,items:[]};
+const refDB=()=>new Promise((res,rej)=>{const r=indexedDB.open('nm-ref',1);r.onupgradeneeded=()=>r.result.createObjectStore('kv');r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)});
+async function refGet(k){try{const db=await refDB();return await new Promise(res=>{const q=db.transaction('kv').objectStore('kv').get(k);q.onsuccess=()=>res(q.result);q.onerror=()=>res(null)})}catch(e){return null}}
+async function refSet(k,v){try{const db=await refDB();await new Promise(res=>{const tx=db.transaction('kv','readwrite');tx.objectStore('kv').put(v,k);tx.oncomplete=res;tx.onerror=res})}catch(e){}}
+const REF_EX=/^(NASDAQ|NYSE|NYSE ARCA|NYSE MKT|NYSE AMERICAN|AMEX|BATS|CBOE|CBOE BZX|IEX)$/i;
+async function refFetch(){const k=encodeURIComponent(eqTdKey());
+  const [a,b]=await Promise.all([fetch(`https://api.twelvedata.com/stocks?country=United%20States&apikey=${k}`).then(r=>r.json()),fetch(`https://api.twelvedata.com/etfs?country=United%20States&apikey=${k}`).then(r=>r.json()).catch(()=>({data:[]}))]);
+  const seen=new Map();const add=(r,type)=>{if(!r||!r.symbol||!r.name)return;const ex=r.exchange||'';const s=String(r.symbol).toUpperCase();const row=[s,String(r.name),ex,type||r.type||''];const o=seen.get(s);if(!o||(!REF_EX.test(o[2])&&REF_EX.test(ex)))seen.set(s,row)};
+  for(const r of (a&&a.data)||[])if(REF_EX.test(r.exchange||''))add(r);for(const r of (b&&b.data)||[])add(r,'ETF');
+  const rows=[...seen.values()];if(rows.length<500)throw new Error((a&&a.message)||'Ticker list unavailable');await refSet('us-symbols',{at:Date.now(),rows});REF.list=rows;REF.map=null;return rows}
+function refLoad(){if(REF.list)return Promise.resolve(REF.list);if(REF.loading)return REF.loading;
+  REF.loading=(async()=>{const c=await refGet('us-symbols');if(c&&c.rows&&c.rows.length){REF.list=c.rows;if(Date.now()-c.at>30*864e5&&navigator.onLine)refFetch().catch(()=>{});return REF.list}
+    if(!navigator.onLine)return null;try{return await refFetch()}catch(e){return null}})().finally(()=>{REF.loading=null;tkStatus()});return REF.loading}
+function refFind(s){if(!REF.list)return null;if(!REF.map){REF.map=new Map();for(const r of REF.list)REF.map.set(r[0],r)}return REF.map.get(String(s||'').trim().toUpperCase())||null}
+function refSearch(q){const L=REF.list||[];q=q.trim();if(!q)return [];const Q=q.toUpperCase(),ql=q.toLowerCase(),out=[];
+  for(const r of L){const s=r[0],n=r[1].toLowerCase();let sc=0;if(s===Q)sc=1000;else if(s.startsWith(Q))sc=800-s.length*10;else if(n.startsWith(ql))sc=600-Math.min(n.length,90);else if(n.includes(' '+ql))sc=400-Math.min(n.length,90);else if(ql.length>=3&&n.includes(ql))sc=200;else if(Q.length>=3&&s.includes(Q))sc=150;
+    if(sc){if(/ETF/i.test(r[3]))sc+=5;if(/^(NASDAQ|NYSE)$/i.test(r[2]))sc+=8;out.push([sc,r])}}
+  out.sort((a,b)=>b[0]-a[0]);return out.slice(0,8).map(x=>x[1])}
+async function refOnline(q){const k=q.trim().toUpperCase();if(REF.online.has(k))return REF.online.get(k);try{const j=await (await fetch(`https://api.twelvedata.com/symbol_search?symbol=${encodeURIComponent(q.trim())}&outputsize=8&apikey=${encodeURIComponent(eqTdKey())}`)).json();
+  const rows=((j&&j.data)||[]).map(r=>[String(r.symbol).toUpperCase(),r.instrument_name||'',`${r.exchange||''}${r.country&&r.country!=='United States'?' · '+r.country:''}`,r.instrument_type||'']);REF.online.set(k,rows);return rows}catch(e){return []}}
+const tkMine=()=>[...new Set(eq.trades.map(t=>(t.tk||'').toUpperCase()).filter(Boolean))];
+function tkDecorate(){const x=$('#e-tk');if(!x||x.dataset.tk)return;x.dataset.tk='1';x.removeAttribute('list');x.setAttribute('autocomplete','off');x.setAttribute('autocapitalize','characters');x.setAttribute('spellcheck','false');
+  x.placeholder=ui.eqf&&ui.eqf.k==='inv'?'Search name or ticker, e.g. Vanguard or VOO':'Search name or ticker, e.g. Apple or AAPL';
+  const lab=x.closest('label');lab.classList.add('tkwrap');if(!lab.querySelector('.tkst')){const s=document.createElement('small');s.className='tkst';x.after(s)}refLoad();tkStatus()}
+function tkStatus(){const x=$('#e-tk');if(!x)return;const st=x.parentNode.querySelector('.tkst');if(!st)return;const v=x.value.trim().toUpperCase();if(!v){st.innerHTML='';st.className='tkst';return}
+  const r=refFind(v)||(REF.online.get(v)||[]).find(z=>z[0]===v)||[...REF.online.values()].flat().find(z=>z[0]===v);
+  if(r){st.className='tkst ok';st.innerHTML=`✓ ${x52Esc(r[1])} <span>${x52Esc(r[2])}${r[3]?' · '+x52Esc(r[3]):''}</span>`}
+  else if(REF.list&&document.activeElement!==x){st.className='tkst warn';st.innerHTML=`Not in the US stock and ETF list. Check the spelling, or keep it if it's right (prices may not load).`}
+  else{st.className='tkst';st.innerHTML=''}}
+function tkClose(){const d=$('#tkdd');if(d)d.remove();REF.hi=-1;REF.items=[]}
+function tkShow(rows,q,online){const x=$('#e-tk');if(!x||document.activeElement!==x)return;let d=$('#tkdd');const mine=new Set(tkMine());
+  if(!rows.length){if(!q){tkClose();return}rows=[]}
+  if(!d){d=document.createElement('div');d.id='tkdd';d.className='tkdd';d.setAttribute('role','listbox');x.parentNode.appendChild(d)}
+  REF.items=rows;REF.hi=rows.length?0:-1;
+  d.innerHTML=rows.length?rows.map((r,i)=>`<button type="button" class="tki ${i===0?'hi':''}" data-tkpick="${i}" role="option"><b class="mono">${x52Esc(r[0])}</b><span class="tkn">${x52Esc(r[1])}</span><em>${mine.has(r[0])?'<i class="tkme">yours</i>':''}${x52Esc(r[2])}${r[3]?' · '+x52Esc(/common/i.test(r[3])?'Stock':r[3]):''}</em></button>`).join('')+(online?'<div class="tkfoot">Results from online search</div>':'')
+    :`<div class="tkfoot">${REF.list||online?`Nothing found for “${x52Esc(q)}”.`:'Loading the ticker list…'}</div>`}
+function tkQuery(){const x=$('#e-tk');if(!x)return;const q=x.value;clearTimeout(REF.tmr);tkStatus();
+  if(!q.trim()){const mine=tkMine().slice(0,8).map(s=>refFind(s)||[s,'',"you've traded this",'']);if(mine.length&&document.activeElement===x)tkShow(mine,'',false);else tkClose();return}
+  const loc=refSearch(q);tkShow(loc,q,false);if(!loc.length&&q.trim().length>=3&&navigator.onLine){REF.tmr=setTimeout(async()=>{const on=await refOnline(q);if(x.value!==q)return;const have=new Set(loc.map(r=>r[0]));const merged=[...loc,...on.filter(r=>!have.has(r[0]))].slice(0,8);if(merged.length>loc.length)tkShow(merged,q,true);else if(!loc.length)tkShow([],q,true)},450)}}
+function tkPick(i){const r=REF.items[i],x=$('#e-tk');if(!r||!x)return;x.value=r[0];const n=$('#e-name');if(n&&!n.value.trim()&&r[1])n.value=r[1];tkClose();tkStatus();x.dispatchEvent(new Event('input',{bubbles:true}));
+  const nx=$('#e-name')&&!$('#e-name').value?$('#e-name'):null;(nx||x).focus()}
+document.addEventListener('input',e=>{if(e.target.id==='e-tk')tkQuery()});
+document.addEventListener('focusin',e=>{if(e.target.id==='e-tk'){tkDecorate();tkQuery()}});
+document.addEventListener('focusout',e=>{if(e.target.id==='e-tk')setTimeout(()=>{if(document.activeElement!==$('#e-tk')){tkClose();tkStatus()}},150)});
+document.addEventListener('mousedown',e=>{const b=e.target.closest('[data-tkpick]');if(b){e.preventDefault();tkPick(+b.dataset.tkpick)}},true);
+document.addEventListener('keydown',e=>{if(e.target.id!=='e-tk')return;const d=$('#tkdd');if(!d||!REF.items.length){return}
+  if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();REF.hi=(REF.hi+(e.key==='ArrowDown'?1:-1)+REF.items.length)%REF.items.length;d.querySelectorAll('.tki').forEach((b,i)=>b.classList.toggle('hi',i===REF.hi));const h=d.querySelector('.tki.hi');h&&h.scrollIntoView({block:'nearest'})}
+  else if(e.key==='Enter'&&REF.hi>=0){e.preventDefault();tkPick(REF.hi)}else if(e.key==='Escape'){e.preventDefault();e.stopPropagation();tkClose()}else if(e.key==='Tab'&&REF.hi>=0&&e.target.value.trim()&&!refFind(e.target.value)){tkPick(REF.hi)}},true);
+{const _pf=eqPaintForm;eqPaintForm=function(){_pf.apply(this,arguments);tkDecorate()}}
 
 /* ======================= PWA ======================= */
 let deferredPrompt=null;
